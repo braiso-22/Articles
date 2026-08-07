@@ -1,0 +1,42 @@
+*.iml
+.kotlin
+.gradle
+**/build/
+xcuserdata
+!src/**/build/
+local.properties
+.idea
+.DS_Store
+captures
+.externalNativeBuild
+.cxx
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+node_modules/
+
+# Claude/IDE tooling worktrees
+.worktrees/
+
+# Web app (Vite) build output
+app/webApp/dist/
+
+# Android signing keys
+*.keystore
+*.jks
+
+# Xcode / iOS extras
+DerivedData/
+*.ipa
+*.dSYM
+*.dSYM.zip
+.swiftpm/
+
+# Misc
+*.hprof
+*.log
+.env
+Thumbs.db
