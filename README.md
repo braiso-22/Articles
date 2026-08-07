@@ -16,7 +16,7 @@ This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM
     Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./app/sharedUI/src/jvmMain/kotlin)
     folder is the appropriate location.
 
-* [/app/webApp](./app/webApp) contains a React web application. It uses the Kotlin/JS library produced
+* [/app/webApp](./app/webApp) contains an Astro web application. It uses the Kotlin/JS library produced
   by the [sharedLogic](./app/sharedLogic) module.
 
 * [/core](./core/src) is for the code that will be shared between all targets in the project.
@@ -35,12 +35,12 @@ Use the run configurations provided by the run widget in your IDE's toolbar. You
   - Standard run: `./gradlew :app:desktopApp:run`
 - Server: `./gradlew :server:run`
 - Web app:
-  1. Install [Node.js](https://nodejs.org/en/download) (which includes `npm`)
+  1. Install [Node.js](https://nodejs.org/en/download) and [pnpm](https://pnpm.io/installation)
   2. Build and run the web application:
      ```shell
-     npm run build:shared
-     npm install
-     npm run start
+     pnpm run build:shared
+     pnpm install
+     pnpm run start
      ```
 - iOS app: open the [/app/iosApp](./app/iosApp) directory in Xcode and run it from there.
 
