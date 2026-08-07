@@ -21,8 +21,9 @@ node_modules/
 # Claude/IDE tooling worktrees
 .worktrees/
 
-# Web app (Vite) build output
+# Web app (Astro) build output and generated types
 app/webApp/dist/
+app/webApp/.astro/
 
 # Android signing keys
 *.keystore
