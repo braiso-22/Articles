@@ -14,10 +14,10 @@
 
 - TypeScript en todo: la config es `astro.config.ts` — NO crear ningún `.mjs`.
 - El dev server sirve en el puerto **8080**, fijado en `astro.config.ts` (no via flag).
-- El `package.json` raíz NO se modifica (workspaces y scripts `build:shared`, `build`, `start` quedan igual).
+- **Gestor de paquetes: pnpm** (decidido durante la ejecución: la máquina del usuario aliasea `npm` a pnpm y pnpm no soporta npm workspaces). El proyecto migra a pnpm workspaces: `pnpm-workspace.yaml` en la raíz, scripts raíz con `pnpm --filter webApp`, dependencia `sharedLogic` como `workspace:*`, `package-lock.json` eliminado y `pnpm-lock.yaml` tracked.
 - Textos de UI exactos: botón `¡Haz clic aquí!`; saludo `Astro: ` + resultado de `greeting.greet()` (p. ej. `Astro: Hello, Chrome!`).
 - La librería Kotlin solo se usa en el navegador (usa `navigator.userAgent`), nunca en el frontmatter de Astro (que se ejecuta en build).
-- Todos los comandos npm se ejecutan desde la raíz del repo (`/…/Articles`), usando `-w webApp` para el workspace.
+- Todos los comandos pnpm se ejecutan desde la raíz del repo (`/…/Articles`), usando `--filter webApp` para el workspace.
 - webApp no tiene infraestructura de tests (la app React tampoco la tenía — YAGNI); la verificación de cada tarea es build + smoke-check por CLI, más una verificación manual en navegador al final.
 
 ---
@@ -27,12 +27,12 @@
 Sustituye la configuración React+Vite por un proyecto Astro mínimo que ya compila, sin componentes todavía.
 
 **Files:**
-- Delete: `app/webApp/vite.config.ts`, `app/webApp/tsconfig.node.json`, `app/webApp/index.html`, `app/webApp/src/` (todo el directorio)
-- Modify: `app/webApp/package.json`, `app/webApp/tsconfig.json`, `.gitignore` (raíz), `package-lock.json` (lo regenera npm)
-- Create: `app/webApp/astro.config.ts`, `app/webApp/src/pages/index.astro`
+- Delete: `app/webApp/vite.config.ts`, `app/webApp/tsconfig.node.json`, `app/webApp/index.html`, `app/webApp/src/` (todo el directorio), `package-lock.json` (raíz)
+- Modify: `app/webApp/package.json`, `app/webApp/tsconfig.json`, `.gitignore` (raíz), `package.json` (raíz)
+- Create: `app/webApp/astro.config.ts`, `app/webApp/src/pages/index.astro`, `pnpm-workspace.yaml` (raíz)
 
 **Interfaces:**
-- Consumes: paquete npm `sharedLogic@0.0.0-unspecified` (workspace ya declarado en el `package.json` raíz; lo genera `npm run build:shared`).
+- Consumes: paquete `sharedLogic` como workspace de pnpm (lo genera `pnpm run build:shared` en `app/sharedLogic/build/dist/js/developmentLibrary`).
 - Produces: proyecto Astro compilable en `app/webApp`; `src/pages/index.astro` con estilos globales de body, que la Task 2 modificará para montar `<Greeting />`.
 
 - [ ] **Step 1: Borrar los ficheros de React/Vite**
@@ -57,12 +57,43 @@ Contenido completo del fichero:
   },
   "dependencies": {
     "astro": "^7.2.0",
-    "sharedLogic": "0.0.0-unspecified"
+    "sharedLogic": "workspace:*"
   }
 }
 ```
 
-Nota: desaparecen `react`, `react-dom`, `@vitejs/plugin-react`, `@types/react`, `@types/react-dom`, `typescript` y `vite` — Astro trae Vite y TypeScript integrados. Los nombres de los scripts (`build`, `start`) se conservan porque el `package.json` raíz los invoca con `-w webApp`.
+Nota: desaparecen `react`, `react-dom`, `@vitejs/plugin-react`, `@types/react`, `@types/react-dom`, `typescript` y `vite` — Astro trae Vite y TypeScript integrados. `sharedLogic` usa el protocolo `workspace:*` de pnpm para enlazar siempre el paquete local. Los nombres de los scripts (`build`, `start`) se conservan porque el `package.json` raíz los invoca con `--filter webApp`.
+
+- [ ] **Step 2b: Crear `pnpm-workspace.yaml` en la raíz y adaptar el `package.json` raíz**
+
+`pnpm-workspace.yaml`:
+
+```yaml
+packages:
+  - app/webApp
+  - app/sharedLogic/build/dist/js/developmentLibrary
+```
+
+`package.json` raíz (contenido completo — desaparece el campo `workspaces`, los scripts usan pnpm):
+
+```json
+{
+  "name": "Articles",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:shared": "./gradlew :app:sharedLogic:jsBrowserDevelopmentLibraryDistribution",
+    "build": "pnpm run build:shared && pnpm --filter webApp build",
+    "start": "pnpm run build:shared && pnpm --filter webApp start"
+  }
+}
+```
+
+Y eliminar el lockfile de npm:
+
+```bash
+git rm package-lock.json
+```
 
 - [ ] **Step 3: Crear `app/webApp/astro.config.ts`**
 
@@ -136,24 +167,28 @@ app/webApp/.astro/
 
 - [ ] **Step 7: Compilar la librería Kotlin/JS**
 
-Run: `npm run build:shared`
+Run: `pnpm run build:shared`
 Expected: termina con `BUILD SUCCESSFUL` y existe `app/sharedLogic/build/dist/js/developmentLibrary/package.json`.
 
-- [ ] **Step 8: Reinstalar dependencias**
+- [ ] **Step 8: Reinstalar dependencias desde cero**
 
-Run: `npm install`
-Expected: termina sin errores. `ls node_modules/astro` existe; `ls node_modules/react` da "No such file or directory".
+```bash
+rm -rf node_modules app/webApp/node_modules
+pnpm install
+```
+
+Expected: termina sin errores, genera `pnpm-lock.yaml` con los importers `app/webApp` y el paquete `sharedLogic`. `ls node_modules/.pnpm | grep astro` muestra astro; no queda rastro de react.
 
 - [ ] **Step 9: Verificar que el proyecto Astro compila**
 
-Run: `npm run build -w webApp`
+Run: `pnpm --filter webApp build`
 Expected: log de Astro terminando en `Complete!` (o similar sin errores), y existe `app/webApp/dist/index.html`.
 
 - [ ] **Step 10: Commit**
 
 ```bash
-git add app/webApp .gitignore package-lock.json
-git commit -m "feat: replace React+Vite scaffold with pure Astro in webApp"
+git add app/webApp .gitignore package.json pnpm-workspace.yaml pnpm-lock.yaml
+git commit -m "feat: replace React+Vite scaffold with pure Astro in webApp (pnpm workspaces)"
 ```
 
 ---
@@ -337,7 +372,7 @@ import Greeting from '../components/Greeting.astro';
 
 - [ ] **Step 4: Compilar y comprobar que el bundle incluye el código Kotlin**
 
-Run: `npm run build -w webApp`
+Run: `pnpm --filter webApp build`
 Expected: build sin errores.
 
 Run: `grep -l "greeting-button" app/webApp/dist/index.html`
@@ -349,7 +384,7 @@ Expected: imprime al menos un `.js` (el script del componente con el import de `
 - [ ] **Step 5: Smoke test del dev server**
 
 ```bash
-npm run start -w webApp &
+pnpm --filter webApp start &
 sleep 8
 curl -s http://localhost:8080 | grep -o "¡Haz clic aquí!"
 kill %1
@@ -359,7 +394,7 @@ Expected: el `curl` imprime `¡Haz clic aquí!`.
 
 - [ ] **Step 6: Verificación manual en navegador**
 
-Arrancar `npm run start`, abrir `http://localhost:8080` y comprobar:
+Arrancar `pnpm run start`, abrir `http://localhost:8080` y comprobar:
 1. Se ve el botón azul "¡Haz clic aquí!" centrado, sin contenido debajo.
 2. Al hacer clic aparecen el logo JS amarillo y el texto `Astro: Hello, <navegador>!` con animación de entrada desde arriba.
 3. Un segundo clic lanza el fadeOut y el contenido desaparece.
@@ -400,13 +435,24 @@ por:
   by the [sharedLogic](./app/sharedLogic) module.
 ```
 
-Las instrucciones de ejecución del README ("Running the apps" → Web app) no cambian: siguen siendo `npm run build:shared`, `npm install`, `npm run start`.
+Y actualizar las instrucciones de "Running the apps" → Web app, que pasan de npm a pnpm:
+
+```markdown
+- Web app:
+  1. Install [Node.js](https://nodejs.org/en/download) and [pnpm](https://pnpm.io/installation)
+  2. Build and run the web application:
+     ```shell
+     pnpm run build:shared
+     pnpm install
+     pnpm run start
+     ```
+```
 
 - [ ] **Step 2: Verificación end-to-end con los scripts raíz**
 
 ```bash
 rm -rf app/webApp/dist
-npm run build
+pnpm run build
 ```
 
 Expected: ejecuta `build:shared` (Gradle, `BUILD SUCCESSFUL`) seguido de `astro build` sin errores, y vuelve a existir `app/webApp/dist/index.html`.

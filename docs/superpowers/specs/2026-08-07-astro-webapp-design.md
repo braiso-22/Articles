@@ -25,9 +25,13 @@ Reemplazar la aplicación web React + Vite de `app/webApp` por un proyecto Astro
 1. **Astro puro** — sin islas React/Vue/etc. La interactividad se implementa con
    `<script>` vanilla dentro de los componentes `.astro`.
 2. **Reemplazo in situ** — se transforma `app/webApp` en vez de crear un módulo nuevo.
-   Los workspaces y scripts del `package.json` raíz no cambian.
 3. **TypeScript en todo** — `astro.config.ts` (no `.mjs`), `tsconfig.json` extendiendo
    `astro/tsconfigs/base`, y los `<script>` de componentes escritos en TypeScript.
+4. **pnpm en vez de npm** (decidido durante la ejecución) — la máquina del usuario
+   tiene `alias npm='pnpm'` y pnpm no soporta el campo `workspaces` de npm. El
+   proyecto migra a pnpm workspaces: `pnpm-workspace.yaml` en la raíz, scripts raíz
+   con `pnpm --filter webApp`, dependencia `sharedLogic` como `workspace:*`,
+   `package-lock.json` se elimina y se committea `pnpm-lock.yaml`.
 
 ## Cambios en `app/webApp`
 
@@ -49,19 +53,23 @@ Reemplazar la aplicación web React + Vite de `app/webApp` por un proyecto Astro
 - `src/components/JSLogo.astro` — logo con su CSS scoped portado de `JSLogo.css`.
 
 ### `package.json` de webApp
-- Dependencias: `astro` y `sharedLogic@0.0.0-unspecified`.
+- Dependencias: `astro` y `sharedLogic@workspace:*`.
 - Scripts: `start` → `astro dev`, `build` → `astro build` (el puerto lo fija `astro.config.ts`).
 
 ## Cambios fuera de `app/webApp`
 
-- `package.json` raíz: sin cambios (workspaces y scripts `build:shared`, `build`,
-  `start` siguen funcionando igual).
-- `README.md`: actualizar la descripción de `/app/webApp` (React → Astro).
+- `pnpm-workspace.yaml` nuevo en la raíz con `app/webApp` y
+  `app/sharedLogic/build/dist/js/developmentLibrary`.
+- `package.json` raíz: se elimina el campo `workspaces`; los scripts `build` y
+  `start` pasan a usar `pnpm --filter webApp`. `build:shared` no cambia.
+- `package-lock.json` se elimina; `pnpm-lock.yaml` pasa a ser el lockfile tracked.
+- `README.md`: actualizar la descripción de `/app/webApp` (React → Astro) y las
+  instrucciones de la web app (pnpm en vez de npm).
 
 ## Verificación
 
-1. `npm run build:shared && npm install && npm run build` compila sin errores.
-2. `npm run start` sirve la app en `http://localhost:8080`.
+1. `pnpm run build:shared && pnpm install && pnpm run build` compila sin errores.
+2. `pnpm run start` sirve la app en `http://localhost:8080`.
 3. Al hacer clic en el botón aparece el logo y el saludo generado por la clase
    Kotlin `Greeting` (p. ej. "Astro: Hello, Chrome!"); un segundo clic lanza la
    animación fadeOut y oculta el contenido.
