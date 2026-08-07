@@ -42,6 +42,8 @@ Use the run configurations provided by the run widget in your IDE's toolbar. You
      pnpm install
      pnpm run start
      ```
+     Alternatively, after `pnpm install`, build and launch it with Gradle: `./gradlew runWebApp`
+     (the Astro dev server keeps running in the background; stop it with `pnpm --filter webApp exec astro dev stop`).
 - iOS app: open the [/app/iosApp](./app/iosApp) directory in Xcode and run it from there.
 
 ### Running tests
