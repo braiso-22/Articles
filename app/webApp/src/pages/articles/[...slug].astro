@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import ArticlePage from '../../components/ArticlePage.astro';
+import { parsePageId } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('articles');
+  return pages
+    .filter((p) => parsePageId(p.id).locale === 'es')
+    .map((p) => {
+      const { series, slug } = parsePageId(p.id);
+      return { params: { slug: `${series}/${slug}` }, props: { page: p } };
+    });
+}
+
+const { page } = Astro.props;
+---
+
+<ArticlePage page={page} />
