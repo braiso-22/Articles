@@ -5,10 +5,14 @@
   "type": "module",
   "scripts": {
     "build": "astro build",
-    "start": "astro dev"
+    "start": "astro dev",
+    "test": "vitest run"
   },
   "dependencies": {
     "astro": "^7.2.0",
     "sharedLogic": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.10"
   }
 }
