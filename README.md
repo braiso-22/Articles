@@ -18,6 +18,9 @@ This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM
 
 * [/app/webApp](./app/webApp) contains an Astro web application. It uses the Kotlin/JS library produced
   by the [sharedLogic](./app/sharedLogic) module.
+  The site is a bilingual (ES/EN) articles blog: content lives in
+  [/content/articles](./content/articles) as one folder per series with ordered
+  Markdown pages per locale, validated by Astro content collections.
 
 * [/core](./core/src) is for the code that will be shared between all targets in the project.
   The most important subfolder is [commonMain](./core/src/commonMain/kotlin). If preferred, you
