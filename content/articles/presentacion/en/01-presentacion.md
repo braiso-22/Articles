@@ -2,7 +2,7 @@
 title: "DDD Introduction"
 description: "How my DDD journey is going so far"
 date: 2026-08-08
-tags: [ "meta", "DDD", "Domain", "books" ]
+tags: [ "meta", "DDD", "dominio", "libros" ]
 order: 1
 ---
 

@@ -2,7 +2,7 @@
 title: "Presentación DDD"
 description: "Cómo voy con el DDD hasta ahora"
 date: 2026-08-08
-tags: [ "meta", "DDD", "Dominio", "libros" ]
+tags: [ "meta", "DDD", "dominio", "libros" ]
 order: 1
 ---
 

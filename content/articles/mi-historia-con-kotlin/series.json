@@ -1,0 +1,17 @@
+{
+  "es": {
+    "title": "Mi historia con Kotlin",
+    "description": "Cómo me enamoré de este lenguaje"
+  },
+  "en": {
+    "title": "My story with Kotlin",
+    "description": "How I fell in love with this language"
+  },
+  "tags": [
+    "Kotlin",
+    "historia",
+    "lenguajes",
+    "programación"
+  ],
+  "date": "2026-08-08"
+}
