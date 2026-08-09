@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { pageUrl, pagesOfSeries, parsePageId, prevNext } from '../lib/articles';
-import { t } from '../lib/i18n';
+import { localePath, t } from '../lib/i18n';
 
 interface Props {
   page: CollectionEntry<'articles'>;
@@ -48,6 +48,7 @@ const { Content } = await render(page);
 
   <nav class="pager">
     {prev ? <a rel="prev" href={pageUrl(prev.id)}>{tr('page.prev')}</a> : <span />}
+    <a class="all-articles" href={localePath(locale, '/')}>{tr('page.allArticles')}</a>
     {next ? <a rel="next" href={pageUrl(next.id)}>{tr('page.next')}</a> : <span />}
   </nav>
 </BaseLayout>

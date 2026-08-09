@@ -14,6 +14,7 @@ export const ui = {
     'series.toc': 'En esta serie',
     'page.prev': '← Anterior',
     'page.next': 'Siguiente →',
+    'page.allArticles': 'Todos los artículos',
     'about.title': 'Sobre mí',
   },
   en: {
@@ -26,6 +27,7 @@ export const ui = {
     'series.toc': 'In this series',
     'page.prev': '← Previous',
     'page.next': 'Next →',
+    'page.allArticles': 'All articles',
     'about.title': 'About me',
   },
 } as const;
