@@ -2,11 +2,11 @@
 title: "Como conseguí mi primer puesto de Kotlin"
 description: "Los recursos con los que aprendí y mis primeros años usando Kotlin en el trabajo"
 date: 2026-08-08
-tags: [ "Kotlin", "historia", "lenguajes", "programación" ]
+tags: [ "Kotlin", "historia", "lenguajes", "programación", "empresa" ]
 order: 2
 ---
 
-## Que aprendí y mis Recursos a día de hoy
+## Qué aprendí y mis recursos a día de hoy
 
 En la [primera parte](/articles/mi-historia-con-kotlin/01-mi-historia-con-kotlin) contaba cómo conocí Kotlin durante el
 ciclo de DAM y cómo, tras las prácticas, me propuse aprenderlo de verdad.
@@ -38,7 +38,7 @@ Conocí varios canales de YouTube y recursos que enseñaban sobre apps, Android 
 En NTT Data estaba asignado a muchos proyectos a la vez y uno de ellos era una app Android. Aunque era una app legacy
 con vistas XML. 😑
 
-Yo sabía que no quería trabajar solo en back así que a la vez que trabajaba en backend con Java y PHP yo investigaba y
+Yo sabía que no quería trabajar solo en back, así que a la vez que trabajaba en backend con Java y PHP yo investigaba y
 me preparaba.
 
 Hice varias apps en Kotlin con Jetpack Compose, bots de Discord, pruebas con Spring Boot y con Ktor Server.

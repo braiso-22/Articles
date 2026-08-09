@@ -15,22 +15,22 @@ Estábamos empezando con el tema de apps Android y la profesora nos dio la opci�
 llevar esa asignatura, yo me opuse al cambio rotundamente: estaba asustado.
 
 Java era el lenguaje que todos habíamos aprendido en primero y yo pensaba que aprender un nuevo lenguaje nos iba a
-retrasar a todos (El año pasado habíamos ido superlentos por culpa del COVID y la semipresencialidad, así que tenía
-compañeros que ni siquiera sabían muy bien como usar Java).
+retrasar a todos (el año pasado habíamos ido superlentos por culpa del COVID y la semipresencialidad, así que tenía
+compañeros que ni siquiera sabían muy bien cómo usar Java).
 
 ## La votación
 
 La mayoría votó por Java y todas las clases fueron con Java y vistas XML, viéndolo en retrospectiva hubiera sido mejor
 aprender con Kotlin ya que muchas librerías y workflows ya estaban obsoletos en 2021 (Kotlin ya era el lenguaje oficial
-en Android desde 2019) y además era mucho mas bonito y fácil de entender que Java
+en Android desde 2019) y además era mucho más bonito y fácil de entender que Java.
 
-Como proyecto de fin de curso hice una app Android ya que fue lo que más me gustó del curso y vi como algunos compañeros
+Como proyecto de fin de curso hice una app Android ya que fue lo que más me gustó del curso y vi cómo algunos compañeros
 hacían videojuegos, y otros apps.
 
 Muchos usaron Java y unos pocos decidieron arriesgarse y ponerse a aprender Kotlin.
 
 También recuerdo que mi compañero David aprendió Dart y se hizo una app multiplataforma con Flutter (por aquellas la API
-no era muy estable y recuerdo verlo estresado con memory leaks por todas partes, pero al final todo fue bien 🤣)
+no era muy estable y recuerdo verlo estresado con memory leaks por todas partes, pero al final todo fue bien 🤣).
 
 ## El proyecto
 
