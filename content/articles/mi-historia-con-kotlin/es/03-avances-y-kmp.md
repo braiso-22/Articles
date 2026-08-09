@@ -61,11 +61,13 @@ Creé un panel de logs que mostraba el progreso de la tarea, con botones para pa
 botón de parar funciona con un `Pauser`: una clase que se inyecta por constructor y que, usando corrutinas, permite
 detener un proceso en marcha justo en los puntos donde se llama a su `wait`.
 
-![Menú inicial del helper](../helper-menu.png)
+- Menú inicial del helper.
+  ![Menú inicial del helper](../helper-menu.png)
 
 Con las ramas hice lo mismo: un script de Selenium que borraba las que tenían 0 cambios y llevaban vivas más de 2 meses.
 
-![Ejemplo del panel de logs del helper](../log-panel-example.png)
+- Ejemplo del panel de logs con una tarea finalizada.
+  ![Ejemplo del panel de logs del helper](../log-panel-example.png)
 
 Funcionaba bastante bien y nos quitó mucho trabajo de encima, aunque a veces tenía que cancelar y reiniciar los procesos
 porque Selenium no siempre era estable.

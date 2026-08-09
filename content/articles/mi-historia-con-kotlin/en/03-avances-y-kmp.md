@@ -60,12 +60,14 @@ I built a log panel that showed the task's progress, with buttons to stop, retry
 with a `Pauser`: a class injected through the constructor that, using coroutines, can halt a running process exactly
 at the points where its `wait` is called.
 
-![Helper initial menu](../helper-menu.png)
+- Helper initial menu.
+  ![Helper initial menu](../helper-menu.png)
 
 I did the same with the branches: a Selenium script that deleted the ones with 0 changes that had been alive for more
 than 2 months.
 
-![Example of the helper's log panel](../log-panel-example.png)
+- Example of the log panel with a finished task.
+  ![Example of the helper's log panel](../log-panel-example.png)
 
 It worked quite well and took a lot of work off our plate, although sometimes I had to cancel and restart the
 processes because Selenium was not always stable.
