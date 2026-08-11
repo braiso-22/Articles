@@ -36,7 +36,9 @@ Use the run configurations provided by the run widget in your IDE's toolbar. You
 - Desktop app:
   - Hot reload: `./gradlew :app:desktopApp:hotRun --auto`
   - Standard run: `./gradlew :app:desktopApp:run`
-- Server: `./gradlew :server:run`
+- Server (playground execution proxy):
+  1. Start the Kotlin compiler sandbox: `docker compose up -d compiler-server`
+  2. Run the proxy: `./gradlew :server:run` (port 8081; see `AppConfig` for env vars)
 - Web app:
   1. Install [Node.js](https://nodejs.org/en/download) and [pnpm](https://pnpm.io/installation)
   2. Build and run the web application:

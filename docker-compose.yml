@@ -1,0 +1,10 @@
+services:
+  compiler-server:
+    image: prendota/kotlin-compiler-server:latest
+    platform: linux/amd64
+    ports:
+      - "8082:8080"
+    mem_limit: 4g
+    cpus: 2
+    pids_limit: 512
+    restart: unless-stopped
