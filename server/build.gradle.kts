@@ -9,6 +9,10 @@ application {
     mainClass = "com.github.braiso_22.ApplicationKt"
 }
 
+tasks.named<JavaExec>("run") {
+    workingDir = rootDir
+}
+
 dependencies {
     api(project(":core"))
     implementation(libs.logback)
