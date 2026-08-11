@@ -20,6 +20,7 @@ dependencies {
     implementation(libs.ktor.serverNetty)
     implementation(libs.ktor.serverCors)
     implementation(libs.ktor.serverRateLimit)
+    implementation(libs.ktor.serverBodyLimit)
     implementation(libs.ktor.clientCore)
     implementation(libs.ktor.clientCio)
     implementation(libs.kotlinx.serializationJson)

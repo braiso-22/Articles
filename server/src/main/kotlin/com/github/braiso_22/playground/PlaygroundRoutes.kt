@@ -6,6 +6,8 @@ import com.github.braiso_22.exercises.ExerciseRegistry
 import io.ktor.client.plugins.HttpRequestTimeoutException
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
+import io.ktor.server.application.install
+import io.ktor.server.plugins.bodylimit.RequestBodyLimit
 import io.ktor.server.request.receiveText
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.Route
@@ -13,6 +15,7 @@ import io.ktor.server.routing.RoutingContext
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.route
+import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -27,8 +30,12 @@ fun Route.playgroundRoutes(
     gate: ConcurrencyGate,
 ) {
     route("/playground/{exerciseId}") {
+        install(RequestBodyLimit) {
+            bodyLimit { config.maxCodeBytes.toLong() }
+        }
         get("/versions") {
-            val response = client.versions()
+            val response = runCatching { client.versions() }.getOrNull()
+                ?: return@get call.respondText("Execution service unavailable", status = HttpStatusCode.ServiceUnavailable)
             call.respondText(response.body, ContentType.Application.Json, HttpStatusCode.fromValue(response.status))
         }
         post("/api/{version}/compiler/test") {
@@ -77,6 +84,7 @@ private suspend fun RoutingContext.handleTest(
             call.respondText(sanitized, ContentType.Application.Json, HttpStatusCode.fromValue(response.status))
         },
         onFailure = { cause ->
+            if (cause is CancellationException) throw cause
             when (cause) {
                 is HttpRequestTimeoutException ->
                     call.respondText("Execution timed out", status = HttpStatusCode.GatewayTimeout)

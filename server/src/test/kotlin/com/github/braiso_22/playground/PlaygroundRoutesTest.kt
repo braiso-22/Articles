@@ -151,4 +151,19 @@ class PlaygroundRoutesTest {
         assertEquals(HttpStatusCode.OK, response.status)
         assertEquals("""[{"version":"2.4.10"}]""", response.bodyAsText())
     }
+
+    @Test
+    fun `versions endpoint returns 503 when compiler server is down`() = testApplication {
+        val engine = MockEngine { throw java.io.IOException("connection refused") }
+        application {
+            routing {
+                playgroundRoutes(registryWith(sumExercise), CompilerClient("http://c", engine), config, ConcurrencyGate(2, 1000))
+            }
+        }
+
+        val response = client.get("/playground/sum/versions")
+
+        assertEquals(HttpStatusCode.ServiceUnavailable, response.status)
+        assertEquals("Execution service unavailable", response.bodyAsText())
+    }
 }
