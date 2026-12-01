@@ -1,0 +1,79 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  SDD_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+  SDD_CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ env.SDD_CANDIDATE }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar pnpm
+        run: npm install -g pnpm@11
+
+      # --- construir y probar ---------------------------------------------
+      - name: Pruebas del servidor
+        run: ./gradlew --no-daemon :server:test
+
+      - name: Dependencias del front
+        run: pnpm install --frozen-lockfile
+
+      - name: Construir el sitio
+        run: pnpm run build
+
+      - name: Pruebas del front
+        run: pnpm --filter webApp test
+
+      # --- verjas de especificacion ----------------------------------------
+      - name: Instalar OpenSpec
+        run: npm install -g @fission-ai/openspec@2.2.0
+
+      - name: Validar los cambios de OpenSpec
+        run: |
+          if [ -n "$(ls -A openspec/changes 2>/dev/null | grep -v '^archive$' || true)" ]; then
+            openspec validate --strict
+          else
+            echo "No hay cambios abiertos de OpenSpec que validar."
+          fi
+
+      - name: Forma de los artefactos propios
+        run: scripts/validar-forma.sh
+
+      - name: Inventario de dientes
+        run: scripts/dientes.sh
+
+      - name: Pruebas desaparecidas o desactivadas
+        run: scripts/pruebas-desaparecidas.sh
+
+      - name: Especificacion y codigo en el mismo candidato
+        run: scripts/spec-y-codigo.sh
+
+      # --- seguridad --------------------------------------------------------
+      - name: Secretos en el repositorio
+        run: scripts/secretos.sh
+
+      # --- artefacto --------------------------------------------------------
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sitio-${{ env.SDD_CANDIDATE }}
+          path: app/webApp/dist/
+          if-no-files-found: warn

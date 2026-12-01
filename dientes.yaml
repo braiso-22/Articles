@@ -1,0 +1,32 @@
+# Inventario de reglas ratificadas y la prueba que vigila cada una.
+#
+# Una entrada solo puede existir si la regla está RATIFICADA. No se anotan
+# candidatas: la skill `diente` se detiene si solo hay un borrador.
+#
+# Formato de cada entrada:
+#   - requisito: FR-NNN
+#     revision_ratificada: <commit>
+#     ratificado_por: <persona>
+#     ratificado_el: <YYYY-MM-DD>
+#     prueba: <ruta del fichero de prueba, relativa a la raíz>
+#     valor_esperado: <el valor concreto que vigila>
+#     responsable: <quién responde del requisito>
+
+dientes: []
+
+# ---------------------------------------------------------------------------
+# Candidatas (NO son dientes todavía: no hay requisito ratificado que las fije)
+#
+# Estas cuatro invariantes ya tienen prueba en el repositorio desde agosto. Son
+# las primeras que deberían recorrer el flujo: escribir el requisito, ratificarlo
+# y entonces sí anotarlas aquí con la skill `diente`.
+#
+#   1. Los tests ocultos no aparecen en la respuesta del compilador
+#      server/src/test/kotlin/com/github/braiso_22/playground/SanitizerTest.kt
+#   2. El rate limit por IP rechaza al superar el umbral
+#      server/src/test/kotlin/com/github/braiso_22/ApplicationTest.kt
+#   3. El tamaño del cuerpo de la petición está acotado
+#      server/src/test/kotlin/com/github/braiso_22/playground/PlaygroundRoutesTest.kt
+#   4. El gate de concurrencia no deja pasar más de N ejecuciones simultáneas
+#      server/src/test/kotlin/com/github/braiso_22/ApplicationTest.kt
+# ---------------------------------------------------------------------------
