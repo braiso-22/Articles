@@ -9,7 +9,9 @@ Cambio activo: `extraer-especificacion-vigente`
 Lo lleva: brais
 Tarea activa: ratificar (tarea 1 del expediente)
 Último commit con las pruebas en verde: — (este cambio no toca código)
-Siguiente paso: ratificar requisito a requisito, **en sesión distinta de esta**
+Siguiente paso: abrir **sesión nueva** y rellenar
+`openspec/changes/extraer-especificacion-vigente/ratificacion.md`, que lleva el
+acta preparada sobre la revisión `453bb16`
 
 ## Pendiente de ratificar
 
@@ -23,6 +25,11 @@ Siguiente paso: ratificar requisito a requisito, **en sesión distinta de esta**
   escribirla.
 - **Seis preguntas abiertas**, en `design.md` del cambio. La primera toca el
   principio 4 de la constitución y conviene no dejarla abierta.
+
+El acta está en `ratificacion.md` del cambio: índice de las cuatro intenciones,
+los 25 requisitos con su etiqueta y las seis preguntas, con el hueco de quién,
+cuándo y qué revisión se ratifica. **No la rellene la sesión que escribió los
+deltas**, y quien la rellene que lea el diff, no el acta.
 
 ## Trampas conocidas
 

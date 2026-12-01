@@ -5,18 +5,20 @@ ratificación misma.
 
 ## 1. Ratificar, requisito a requisito
 
-- [ ] 1.1 Leer `specs/playground/spec.md` y marcar, de FR-001 a FR-017, qué se
-      acepta como norma, qué se corrige y qué queda fuera. Las marcadas
-      **[inferencia]** —FR-009 y la mitad de FR-010— son las que no sostiene
-      ninguna prueba: aceptarlas obliga a escribirla.
-- [ ] 1.2 Lo mismo con `specs/contenido/spec.md`, de FR-101 a FR-108.
-- [ ] 1.3 Responder las seis preguntas abiertas de los dos deltas, o dejarlas
-      marcadas `[NECESITA ACLARACIÓN]` con la pregunta concreta. La primera del
-      playground —qué sale en los resultados de los tests— toca el principio 4 de
-      la constitución y conviene no dejarla abierta.
-- [ ] 1.4 Anotar en `proposal.md` quién ratifica, la fecha y el commit exacto
-      ratificado. En **sesión distinta** de la que escribió los deltas, como pide
-      la constitución.
+Todo esto se hace en `ratificacion.md`, que ya lleva los 25 requisitos con su
+etiqueta de origen y las seis preguntas. **En sesión distinta** de la que
+escribió los deltas, como pide la constitución, y leyendo el diff de la revisión
+que el acta nombra, no estas notas.
+
+- [ ] 1.1 Confirmar las cuatro intenciones: que el texto dice lo que se quería
+      pedir.
+- [ ] 1.2 Decidir FR-001 a FR-017 y FR-101 a FR-108, uno a uno. Las marcadas
+      **[inferencia]** —FR-009 y la mitad de FR-010— no las sostiene ninguna
+      prueba: aceptarlas obliga a escribirla.
+- [ ] 1.3 Responder las seis preguntas, o dejarlas marcadas
+      `[NECESITA ACLARACIÓN]` con la pregunta concreta.
+- [ ] 1.4 Anotar en `ratificacion.md` quién ratifica, la fecha y el commit
+      exacto, y copiar el resultado a `proposal.md`.
 
 ## 2. Rescatar el porqué antes de borrar nada
 
