@@ -39,12 +39,12 @@ Use the run configurations provided by the run widget in your IDE's toolbar. You
   1. Install [Node.js](https://nodejs.org/en/download) and [pnpm](https://pnpm.io/installation)
   2. Build and run the web application:
      ```shell
-     pnpm run build:shared
      pnpm install
      pnpm run start
      ```
-     Alternatively, after `pnpm install`, build and launch it with Gradle: `./gradlew runWebApp`
-     (the Astro dev server keeps running in the background; stop it with `pnpm --filter webApp exec astro dev stop`).
+     The site is plain Astro and needs no Gradle: `sharedLogic` was dropped as a
+     dependency on 2026-12-02 (`intentions/INT-008.md`) because nothing imported it.
+     `pnpm run build:shared` still regenerates the Kotlin/JS library for whoever wants it.
 - iOS app: open the [/app/iosApp](./app/iosApp) directory in Xcode and run it from there.
 
 ### Running tests

@@ -39,9 +39,9 @@ El acta está en `ratificacion.md` del cambio. En corto:
 
 - **Confirmar `INT-006` e `INT-007`**, las dos en ESPERA. La primera convierte
   la paridad ES/EN en un build que falla; la segunda traduce las etiquetas.
-- **Empujar.** Son ocho commits sin subir y la CI **no se ha ejecutado nunca**:
-  hasta que corra, que sus pasos pasan es una suposición, no un hecho. Los cinco
-  scripts y las 26 pruebas pasan en local.
+- **Confirmar `INT-008`** no hace falta —se ejecutó por petición expresa— pero sí
+  no olvidar su *por ahora*: `app/sharedLogic` y su tarea de Gradle siguen ahí,
+  solo que el sitio ya no los consume.
 - **Los ADR**, tarea 3. Siguen bloqueando el borrado de `docs/superpowers/`.
 - **Volver a proponer FR-106** cuando `INT-006` esté hecha.
 
@@ -53,7 +53,10 @@ El acta está en `ratificacion.md` del cambio. En corto:
   el mensaje del commit, o `scripts/pruebas-desaparecidas.sh` para la CI.
 - El push a `origin` necesita la cuenta `braiso-22`; la URL del remoto ya la
   lleva y el token está en el llavero. No cambies la cuenta activa de `gh`.
-- **El wrapper de Gradle no valida, y el checksum malo es el del repo.** El
+- **El wrapper de Gradle no valida, y el checksum malo es el del repo.** Desde
+  `INT-008` ya no bloquea la CI, pero sigue impidiendo construir y probar
+  **todo** lo de Kotlin: `core`, `sharedUI` y las apps de Android, escritorio e
+  iOS. El
   `gradle-9.6.1-bin.zip` que se descarga tiene SHA256 `9c0f7fae…`, que es
   exactamente el que publica Gradle. El anotado en `gradle-wrapper.properties`,
   `a17ddd85…`, no corresponde ni al `-bin` ni al `-all` de esa versión. **No hay

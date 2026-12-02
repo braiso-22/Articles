@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build:shared": "./gradlew :app:sharedLogic:jsBrowserDevelopmentLibraryDistribution",
-    "build": "pnpm run build:shared && pnpm --filter webApp build",
-    "start": "pnpm run build:shared && pnpm --filter webApp start"
+    "build": "pnpm --filter webApp build",
+    "start": "pnpm --filter webApp start",
+    "build:shared": "./gradlew :app:sharedLogic:jsBrowserDevelopmentLibraryDistribution"
   }
 }

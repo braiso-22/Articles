@@ -1,7 +1,7 @@
 {
   "name": "webApp",
   "version": "1.0.0",
-  "description": "Astro web application that uses the Kotlin Multiplatform library",
+  "description": "Astro static site: the bilingual ES/EN articles blog",
   "type": "module",
   "scripts": {
     "build": "astro build",
@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "astro": "^7.2.0",
-    "sharedLogic": "workspace:*",
     "sharp": "^0.35.3"
   },
   "devDependencies": {

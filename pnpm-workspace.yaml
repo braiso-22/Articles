@@ -1,5 +1,5 @@
 packages:
   - app/webApp
-  - app/sharedLogic/build/dist/js/developmentLibrary
+
 allowBuilds:
   esbuild: true
