@@ -10,8 +10,9 @@ Lo lleva: brais
 Tarea activa: ratificado (tarea 1), escritas las pruebas (tarea 4) e
 incorporada la especificación (tarea 5). Siguiente, los ADR (tarea 3), que son
 lo único que bloquea cerrar el expediente.
-Último commit con las pruebas en verde: este. 26 pruebas del front en verde y el
-sitio construye 12 páginas.
+Último commit con las pruebas en verde: `8d203b3`, y **con la CI en verde**: la
+primera ejecución correcta desde que el repositorio existe. Sube el artefacto
+del sitio.
 Siguiente paso: confirmar `INT-006` e `INT-007`, que siguen en ESPERA, y escribir
 los ADR de la tarea 3, que bloquean el borrado de `docs/superpowers/`.
 **`openspec/specs/` ya no está vacío:** `contenido` tiene siete requisitos
@@ -39,6 +40,9 @@ El acta está en `ratificacion.md` del cambio. En corto:
 
 - **Confirmar `INT-006` e `INT-007`**, las dos en ESPERA. La primera convierte
   la paridad ES/EN en un build que falla; la segunda traduce las etiquetas.
+- **El patrón de `spec-y-codigo.sh`**, que no reconoce la forma acentuada de la
+  regla. Decidido dejar el guardián sin tocar y documentar la forma que
+  funciona; el arreglo de fondo sigue pendiente.
 - **Confirmar `INT-008`** no hace falta —se ejecutó por petición expresa— pero sí
   no olvidar su *por ahora*: `app/sharedLogic` y su tarea de Gradle siguen ahí,
   solo que el sitio ya no los consume.

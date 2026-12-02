@@ -66,3 +66,31 @@ la única salida práctica habría sido debilitar o saltarse la verja.
 una prueba, motivo escrito: una línea `Bajas-de-prueba: <motivo>` en el commit.
 Sigue siendo caro borrar una prueba; deja de ser imposible.
 **Destino:** aplicado en el script.
+
+### 2026-12-02 · Una regla escrita en español que el verificador no reconoce — aplicado a medias
+`CLAUDE.md` documentaba la línea de escape como `Sin-especificación:`, con tilde.
+`scripts/spec-y-codigo.sh` la busca con `^Sin-especificaci[oó]n:`, y con el
+locale sin definir —ni `LANG` ni `LC_ALL`, que es como corre esta máquina y el
+runner de GitHub— la `ó` ocupa **dos bytes** mientras que una clase de
+caracteres casa **uno**. La forma con tilde no ha casado nunca y no podía casar.
+Sobrevivió porque esa rama del script no se había ejecutado jamás: hacía falta un
+commit que tocara `app/` sin tocar la especificación, y hasta hoy no hubo
+ninguno.
+**Qué lo resuelve de momento:** `CLAUDE.md` documenta ya la forma sin tilde, con
+el motivo al lado.
+**Destino propuesto, sin hacer:** cambiar el patrón por uno que no dependa de
+bytes, `^Sin-especificaci[^:]*:`, para que la regla se pueda escribir en español
+correcto. Es un guardián y no se toca sin decidirlo.
+
+### 2026-12-02 · Comprobar las verjas en local midiendo otro rango — pendiente
+Antes de empujar pasé los cinco scripts en local y los cinco dieron verde,
+`spec-y-codigo.sh` incluido. En la CI falló. No era intermitencia: yo usaba
+`SDD_BASE=origin/main`, un rango que abarcaba los commits del expediente —que sí
+tocan `openspec/`— mientras que el push real comparaba **un solo commit**, el
+que tocaba `app/` y nada más. Mi comprobación local respondía una pregunta
+distinta sin que yo lo notara.
+**Qué lo resuelve:** en local, `SDD_BASE` debe ser el commit anterior al primero
+que se va a empujar, no `origin/main`, o las dos comprobaciones no son la misma.
+**Destino propuesto:** un script que calcule el rango como lo hace el workflow,
+en vez de dejarlo a quien escriba la variable a mano.
+
