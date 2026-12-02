@@ -3,10 +3,11 @@
 Blog, porfolio y cajón de sastre de Brais. Monorepo con tres piezas:
 
 - **Front**: `app/webApp`, sitio Astro estático, bilingüe ES/EN.
-- **Back**: `:server`, Ktor, proxy del playground de Kotlin hacia
-  `kotlin-compiler-server`.
 - **Compartido**: `app/sharedLogic`, `app/sharedUI`, `core` (Kotlin
   Multiplatform), más `androidApp`, `desktopApp` e `iosApp`.
+
+No hay back. El `:server` de Ktor que hacía de proxy del playground de Kotlin se
+retiró el 2026-12-02; el porqué está en `intentions/INT-005.md`.
 
 ## Dónde está cada cosa
 
@@ -33,23 +34,20 @@ Blog, porfolio y cajón de sastre de Brais. Monorepo con tres piezas:
 ## Reglas que valen siempre
 
 - **`npm` aquí es `pnpm`** (la shell lo tiene aliasado). Usa `pnpm` explícitamente.
-- Back y módulos KMP se construyen con Gradle: `./gradlew :server:test`.
+- Los módulos KMP se construyen con Gradle.
 - Front: `pnpm --filter webApp build` y `pnpm --filter webApp test`.
 - Escribe cada requisito con identificador (`FR-NNN`) y plantilla EARS.
 - **Todo artículo va en ES y EN**, con su `series.json` y las imágenes
   compartidas en la raíz de la carpeta del artículo.
 - Identificadores de código y de contratos en inglés; prosa, comentarios y
   documentos en español.
-- **Los tests ocultos de los ejercicios del playground
-  (`content/articles/*/exercises/*/Tests.kt`) no se editan sin aprobación**, y
-  no pueden llegar nunca al HTML ni a una respuesta del servidor.
 - Ninguna dependencia nueva sin un ADR en `adr/`.
 - No añadas nada que no esté en un requisito acordado. Si se te ocurre una
   mejora, anótala como intención en `intentions/`.
 - Antes de empezar un cambio, comprueba `docs/definicion-de-listo.md`.
 - Antes de escribir pruebas, sigue `docs/guia-de-pruebas.md`.
 - Ejecuta las pruebas antes de dar un cambio por terminado.
-- Si un commit cambia `server/` o `app/` sin tocar la especificación, explica
+- Si un commit cambia `app/` sin tocar la especificación, explica
   por qué en una línea `Sin-especificación: <motivo>` del mensaje.
 - Al terminar cada tarea, actualiza `docs/relevo.md` y haz commit.
 - **Una sesión nueva por tarea.** Arrastrar la conversación anterior multiplica

@@ -1,4 +1,5 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM), Server.
+This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM).
+The site is served as static files: there is no backend.
 
 * [/app/iosApp](./app/iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
   you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
@@ -26,8 +27,6 @@ This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM
   The most important subfolder is [commonMain](./core/src/commonMain/kotlin). If preferred, you
   can add code to the platform-specific folders here too.
 
-* [/server](./server/src/main/kotlin) is for the Ktor server application.
-
 ### Running the apps
 
 Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
@@ -36,9 +35,6 @@ Use the run configurations provided by the run widget in your IDE's toolbar. You
 - Desktop app:
   - Hot reload: `./gradlew :app:desktopApp:hotRun --auto`
   - Standard run: `./gradlew :app:desktopApp:run`
-- Server (playground execution proxy):
-  1. Start the Kotlin compiler sandbox: `docker compose up -d compiler-server`
-  2. Run the proxy: `./gradlew :server:run` (port 8081; see `AppConfig` for env vars)
 - Web app:
   1. Install [Node.js](https://nodejs.org/en/download) and [pnpm](https://pnpm.io/installation)
   2. Build and run the web application:
@@ -57,7 +53,6 @@ Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
 
 - Android tests: `./gradlew :app:sharedUI:testAndroidHostTest :app:sharedLogic:testAndroidHostTest`
 - Desktop tests: `./gradlew :app:sharedUI:jvmTest :app:sharedLogic:jvmTest`
-- Server tests: `./gradlew :server:test`
 - Web tests: `./gradlew :app:sharedLogic:jsTest`
 - iOS tests: `./gradlew :app:sharedUI:iosSimulatorArm64Test :app:sharedLogic:iosSimulatorArm64Test`
 

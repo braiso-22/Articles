@@ -17,16 +17,14 @@ dientes: []
 # ---------------------------------------------------------------------------
 # Candidatas (NO son dientes todavía: no hay requisito ratificado que las fije)
 #
-# Estas cuatro invariantes ya tienen prueba en el repositorio desde agosto. Son
-# las primeras que deberían recorrer el flujo: escribir el requisito, ratificarlo
-# y entonces sí anotarlas aquí con la skill `diente`.
+# Ninguna.
 #
-#   1. Los tests ocultos no aparecen en la respuesta del compilador
-#      server/src/test/kotlin/com/github/braiso_22/playground/SanitizerTest.kt
-#   2. El rate limit por IP rechaza al superar el umbral
-#      server/src/test/kotlin/com/github/braiso_22/ApplicationTest.kt
-#   3. El tamaño del cuerpo de la petición está acotado
-#      server/src/test/kotlin/com/github/braiso_22/playground/PlaygroundRoutesTest.kt
-#   4. El gate de concurrencia no deja pasar más de N ejecuciones simultáneas
-#      server/src/test/kotlin/com/github/braiso_22/ApplicationTest.kt
+# Hasta el 2026-12-02 había cuatro, todas del `:server`: el no-filtrado de los
+# tests ocultos, el rate limit por IP, el tamaño máximo del cuerpo y el gate de
+# concurrencia. Se fueron con el módulo al retirarse el playground (`INT-005`).
+# Sus pruebas siguen en el historial de git.
+#
+# Las ocho reglas de `contenido` que se ratifiquen en
+# `openspec/changes/extraer-especificacion-vigente` son las siguientes
+# candidatas, y entran aquí al incorporar el cambio, no antes.
 # ---------------------------------------------------------------------------

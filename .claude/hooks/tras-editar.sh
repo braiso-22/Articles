@@ -14,7 +14,7 @@ case "$file_path" in
         ;;
     esac
     exit 0 ;;
-  *.kt|*.kts) ;;
+  *.kt|*.kts) exit 0 ;;
   *.ts|*.astro|*.js) ;;
   *) exit 0 ;;
 esac
@@ -22,8 +22,7 @@ esac
 [ "${SDD_HOOK_TESTS:-0}" = "1" ] || exit 0
 
 case "$file_path" in
-  *.kt|*.kts) output=$(./gradlew -q :server:test 2>&1) && exit 0 ;;
-  *)          output=$(pnpm --filter webApp test 2>&1) && exit 0 ;;
+  *) output=$(pnpm --filter webApp test 2>&1) && exit 0 ;;
 esac
 
 printf '%s\n' "$output" | tail -n 20 >&2

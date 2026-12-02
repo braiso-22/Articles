@@ -8,16 +8,15 @@ mismo sigue en `docs/superpowers/`, en el formato anterior —specs de diseño s
 identificador ni escenarios— y en planes de ejecución que invocan una skill de un
 plugin ya desinstalado. Mientras eso siga así, el principio 8 de la constitución
 («la especificación ratificada manda sobre el código») no tiene sobre qué
-aplicarse, y las invariantes reales del `:server` dependen de que nadie borre sus
-pruebas por descuido.
+aplicarse.
 
-Origen: [INT-004](../../../intentions/INT-004.md).
+Origen: [INT-004](../../../intentions/INT-004.md) y, para la retirada del
+playground, [INT-005](../../../intentions/INT-005.md).
 
 ## What Changes
 
-Se propone la **primera especificación vigente** de dos capacidades que ya
-existen y funcionan: `playground` y `contenido`. No se toca una línea de
-`server/` ni de `app/`.
+Se propone la **primera especificación vigente** de la capacidad `contenido`, que
+ya existe y funciona, y se **retira el playground**.
 
 Lo que entra es **reingeniería de especificación**, no diseño nuevo. Por eso
 cada requisito llega con una etiqueta que dice de dónde sale:
@@ -29,23 +28,36 @@ cada requisito llega con una etiqueta que dice de dónde sale:
 Esta propuesta **describe lo que el programa hace hoy. No son reglas
 ratificadas.** La advertencia es de `docs/sdd/orden-de-ratificacion.md` y del
 libro del que sale el montaje: una spec escrita a posteriori da la sensación de
-que el sistema recuerda por qué es como es, cuando solo describe lo que hace. El
-*porqué* de estas decisiones está en `docs/superpowers/specs/` y se traslada a
-`adr/` como parte de este cambio, antes de borrar nada.
+que el sistema recuerda por qué es como es, cuando solo describe lo que hace.
 
 Quien ratifique decide **requisito a requisito** qué acepta como norma. Las
 inferencias que no se acepten se quedan fuera o pasan por `aclarar`; las
 anomalías no se arreglan aquí: salen a `corregir-fallo` con intención propia.
 
+### La retirada del playground
+
+El delta de `playground` llegó a esta propuesta con 17 requisitos extraídos del
+módulo `:server`. Al ratificarlo, el 2026-12-02, se decidió **no aceptar ninguno
+y retirar la capacidad entera**: el único componente que aceptaba y ejecutaba
+código de un desconocido no lo usaba nadie —ningún widget en `app/webApp`, ni una
+mención en los artículos, y un solo ejercicio de andamio—, y concentraba todo el
+riesgo del despliegue. El motivo completo está en `INT-005`.
+
+Por eso este cambio **sí toca código**, al contrario de lo que decía su primera
+versión: borra `server/`, `content/articles/playground-demo/` y
+`docker-compose.yml`, que solo levantaba el `kotlin-compiler-server`.
+
 ## Capabilities
 
 ### New Capabilities
 
-- `playground`: el servicio que recibe el código del lector, le inyecta la suite
-  de tests oculta, lo ejecuta acotado y devuelve el resultado sin filtrar los
-  tests.
 - `contenido`: el sitio estático de artículos — series bilingües ES/EN,
   navegación entre páginas e índice.
+
+### Removed Capabilities
+
+- `playground`: retirado antes de llegar a `openspec/specs/`. Nunca fue norma, y
+  no lo será. El delta que lo describía se puede recuperar del historial de git.
 
 ### Modified Capabilities
 
@@ -56,13 +68,17 @@ nada que extraer: vive como intención en [INT-001](../../../intentions/INT-001.
 
 ## Impact
 
-- **Código:** ninguno. Este cambio no modifica el comportamiento del programa.
-- **Especificación:** crea `openspec/specs/playground/` y `openspec/specs/contenido/`
-  al incorporarse, no antes.
-- **`dientes.yaml`:** hoy está vacío. Las reglas que se ratifiquen aquí y ya
-  tengan prueba que las vigile se anotan como dientes al incorporar el cambio —
-  en particular el no-filtrado de los tests ocultos y los cuatro límites del
-  endpoint de ejecución, que la constitución ya nombra en los principios 4 y 5.
+- **Código:** se borran `server/`, `content/articles/playground-demo/` y
+  `docker-compose.yml`, y se descuelgan de `settings.gradle.kts` y
+  `build.gradle.kts`. Todo sigue en el historial de git. El comportamiento del
+  sitio no cambia: nada en `app/webApp` llamaba al servidor.
+- **Especificación:** crea `openspec/specs/contenido/` al incorporarse, no antes.
+- **Constitución:** el principio 4 (los tests ocultos nunca se filtran) se retira
+  por quedarse sin sujeto. El principio 5 se generaliza a cualquier endpoint
+  público, para que siga sirviendo con el backend de pruebas que `INT-005`
+  anuncia.
+- **`dientes.yaml`:** sigue vacío. Las cuatro candidatas que tenía anotadas en
+  comentario apuntaban las cuatro a pruebas del servidor y se van con él.
 - **Documentación:** al incorporar, `docs/superpowers/` desaparece. Los planes de
   ejecución ya se borraron en este cambio: estaban ejecutados, con los 97
   checkboxes sin marcar, y siguen en el historial de git.

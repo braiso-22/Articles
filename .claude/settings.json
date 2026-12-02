@@ -4,8 +4,6 @@
       "Read(./**)",
       "Grep(./**)",
       "Glob(./**)",
-      "Bash(./gradlew :server:test)",
-      "Bash(./gradlew :server:build)",
       "Bash(pnpm --filter webApp test)",
       "Bash(pnpm --filter webApp build)",
       "Bash(git status:*)",

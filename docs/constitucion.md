@@ -9,17 +9,22 @@ discute el principio antes de implementarla.
    técnica justifica romper o retrasar la publicación de artículos.
 2. **Todo artículo existe en ES y EN.** Un artículo en un solo idioma está
    incompleto, no publicado a medias.
-3. **El sitio tiene que poder servirse estático.** El backend es un extra para
-   el playground; si se cae, el blog sigue leyéndose.
+3. **El sitio tiene que poder servirse estático.** Hoy no hay backend: el
+   playground se retiró el 2026-12-02 (`INT-005`). Si algún día vuelve a
+   haberlo, será un extra, y el blog tiene que seguir leyéndose sin él.
 
 ## Sobre el código
 
-4. **Los tests ocultos nunca se filtran.** Ni en el HTML, ni en una respuesta
-   del servidor, ni en un mensaje de error. Es la invariante más importante
-   del `:server`.
-5. **Nada que acepte código ajeno va sin límites.** Rate limit, tamaño máximo
-   de petición, concurrencia acotada y timeout. Un endpoint de ejecución sin
-   estas cuatro cosas no se despliega.
+4. ~~**Los tests ocultos nunca se filtran.**~~ **Retirado el 2026-12-02**, al
+   retirarse el playground (`INT-005`): no queda en el proyecto ningún test
+   oculto que pueda filtrarse. El número no se reutiliza, para que las
+   referencias escritas antes de esa fecha sigan apuntando a donde apuntaban.
+5. **Ningún endpoint público va sin límites.** Rate limit, tamaño máximo de
+   petición, concurrencia acotada y timeout. Un endpoint que no tenga estas
+   cuatro cosas no se despliega. *Generalizado el 2026-12-02*: antes decía «nada
+   que acepte código ajeno», y se escribió para el ejecutador de Kotlin. Se
+   mantiene, ampliado a cualquier endpoint, porque el sitio va a ser banco de
+   pruebas de back y de front (`INT-005`).
 6. **Ninguna dependencia nueva sin ADR.**
 7. **El azar y el tiempo se inyectan**, no se leen del sistema dentro de la
    lógica. Si no, no hay prueba repetible.

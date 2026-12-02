@@ -1,66 +1,101 @@
 # Tasks
 
-Nada de lo que sigue se ejecuta antes de la ratificación. La tarea 1 es la
-ratificación misma.
+La tarea 1 es la ratificación misma. Lo que sigue a ella no se ejecuta antes.
 
 ## 1. Ratificar, requisito a requisito
 
-Todo esto se hace en `ratificacion.md`, que ya lleva los 25 requisitos con su
-etiqueta de origen y las seis preguntas. **En sesión distinta** de la que
-escribió los deltas, como pide la constitución, y leyendo el diff de la revisión
-que el acta nombra, no estas notas.
+Todo esto se anota en `ratificacion.md`. **En sesión distinta** de la que escribió
+los deltas, como pide la constitución, y leyendo el diff, no estas notas.
 
-- [ ] 1.1 Confirmar las cuatro intenciones: que el texto dice lo que se quería
-      pedir.
-- [ ] 1.2 Decidir FR-001 a FR-017 y FR-101 a FR-108, uno a uno. Las marcadas
-      **[inferencia]** —FR-009 y la mitad de FR-010— no las sostiene ninguna
-      prueba: aceptarlas obliga a escribirla.
-- [ ] 1.3 Responder las seis preguntas, o dejarlas marcadas
-      `[NECESITA ACLARACIÓN]` con la pregunta concreta.
-- [ ] 1.4 Anotar en `ratificacion.md` quién ratifica, la fecha y el commit
-      exacto, y copiar el resultado a `proposal.md`.
+- [x] 1.1 Confirmar las cuatro intenciones: que el texto dice lo que se quería
+      pedir. Hecho el 2026-12-02. `INT-001` corregida en el acto; las otras tres
+      confirmadas tal cual.
+- [x] 1.2 Decidir los 17 requisitos de `playground`. **Ninguno entra:** se retira
+      la capacidad entera. Ver `INT-005`.
+- [x] 1.3 Decidir FR-101 a FR-108, uno a uno. **Entran siete; FR-106 queda
+      fuera.** FR-101, FR-107 y FR-108 entran con prueba pendiente: sus etiquetas
+      de origen no se sostuvieron.
+- [x] 1.4 Responder las preguntas abiertas 4, 5 y 6. Respondidas las tres.
+- [x] 1.5 Anotar en `ratificacion.md` quién ratifica, la fecha y la revisión.
 
-## 2. Rescatar el porqué antes de borrar nada
+## 2. Retirar el playground
 
-- [ ] 2.1 ADR: por qué el servidor es un proxy que inyecta los tests, en vez del
-      mecanismo `hidden-dependency` del widget, que los deja visibles en el HTML.
-      Sale del apartado «Hotspots resueltos» de la spec del playground.
-- [ ] 2.2 ADR: por qué Astro puro sin islas de UI, y por qué se reemplazó
+- [x] 2.1 Borrar `server/`, `content/articles/playground-demo/` y
+      `docker-compose.yml`; descolgar `:server` de `settings.gradle.kts` y el
+      plugin de Ktor de `build.gradle.kts`.
+- [ ] 2.2 ADR: por qué se retira el playground. Es una decisión de arquitectura,
+      no un requisito: deja al proyecto sin backend y sin el riesgo que obligaba
+      a los cuatro límites. Recoger también lo que se pierde, porque el *porqué*
+      del diseño anterior —el proxy que inyecta los tests en vez del mecanismo
+      `hidden-dependency` del widget, que los dejaba visibles en el HTML— no lo
+      recupera nadie del historial.
+- [x] 2.3 Repasado `docs/seguridad.md` (retirados R-01 a R-04),
+      `docs/glosario.md` (retirados cinco términos), `docs/guia-de-pruebas.md` y
+      `README.md`. Lo retirado queda nombrado con su fecha, no borrado en
+      silencio, y ningún identificador se reutiliza.
+- [x] 2.4 Limpiado lo inerte: fuera las entradas de Ktor y logback de
+      `gradle/libs.versions.toml` —ningún módulo las usaba— y los permisos
+      `Bash(./gradlew :server:*)` de `.claude/settings.json`. El hook
+      `tras-editar.sh` ya no llama a `:server:test`.
+
+## 3. Rescatar el porqué antes de borrar nada
+
+- [ ] 3.1 ADR: por qué Astro puro sin islas de UI, y por qué se reemplazó
       `app/webApp` en sitio en vez de crear un módulo nuevo.
-- [ ] 2.3 ADR: por qué pnpm y no npm. Se decidió durante la ejecución, no antes,
+- [ ] 3.2 ADR: por qué pnpm y no npm. Se decidió durante la ejecución, no antes,
       y el motivo —el alias de la máquina y el soporte de workspaces— está hoy
       en `CLAUDE.md` como regla sin su razón.
-- [ ] 2.4 ADR: por qué el contenido vive en `content/articles/` en la raíz del
+- [ ] 3.3 ADR: por qué el contenido vive en `content/articles/` en la raíz del
       repositorio y no dentro de `app/webApp/src/`.
-- [ ] 2.5 Comprobar que ninguna decisión de las cuatro specs de
+- [ ] 3.4 Comprobar que ninguna decisión de las cuatro specs de
       `docs/superpowers/specs/` se queda sin ADR, sin requisito y sin intención.
       Lo que sobreviva a esa criba es lo único que se puede borrar sin pérdida.
 
-## 3. Incorporar
+## 4. Escribir las tres pruebas que faltan
 
-- [ ] 3.1 Llevar a `openspec/specs/playground/` y `openspec/specs/contenido/`
-      **solo lo ratificado**, con `incorporar-cambio`, retirando de cada
-      requisito su marca de origen: en la especificación vigente todo es norma,
-      y la trazabilidad se queda en el expediente archivado.
-- [ ] 3.2 Anotar en `dientes.yaml` las reglas ratificadas que ya tienen prueba
-      que las vigila, con el nombre exacto de la prueba. Candidatas directas:
-      FR-002 (los tests ocultos no salen), FR-005, FR-007 y FR-008.
-- [ ] 3.3 Comprobar, por cada diente anotado, que su prueba **falla** si se rompe
+Las tres reglas entraron en la especificación sin nada que las vigile, a
+sabiendas. Hasta que existan estas pruebas no se pueden anotar como dientes.
+
+- [ ] 4.0a FR-101: que el build produzca ficheros estáticos y no un servidor.
+      Hoy lo decide el defecto de Astro, no una decisión escrita.
+- [ ] 4.0b FR-107: que el build falle si una portada no cumple su esquema.
+      Hoy lo sostiene solo el esquema de Zod.
+- [ ] 4.0c FR-108: la reserva en español, de verdad. La prueba que hay pide el
+      texto en español y comprueba que sale en español, que no es lo que dice su
+      nombre. Hace falta además que el tipo permita una clave que exista en `es`
+      y no en `en`, o la reserva es inalcanzable.
+
+## 5. Incorporar
+
+- [ ] 5.1 Llevar a `openspec/specs/contenido/` **solo lo ratificado**, con
+      `incorporar-cambio`, retirando de cada requisito su marca de origen: en la
+      especificación vigente todo es norma, y la trazabilidad se queda en el
+      expediente archivado.
+- [ ] 5.2 Anotar en `dientes.yaml` las reglas ratificadas que ya tienen prueba
+      que las vigila, con el nombre exacto de la prueba.
+- [ ] 5.3 Comprobar, por cada diente anotado, que su prueba **falla** si se rompe
       la regla. Un diente que no muerde no es un diente.
-- [ ] 3.4 Pasar `openspec validate --strict`.
+- [ ] 5.4 Pasar `openspec validate --strict`.
 
-## 4. Retirar lo viejo
+## 6. Retirar lo viejo
 
-- [ ] 4.1 Borrar `docs/superpowers/`. Los planes ya se fueron en este cambio; lo
+- [ ] 6.1 Borrar `docs/superpowers/`. Los planes ya se fueron en este cambio; lo
       que queda son las cuatro specs, cuyo contenido estará en los ADR, en los
-      requisitos ratificados y en `INT-001` a `INT-003`.
-- [ ] 4.2 Dejar como está la línea 129 de
+      requisitos ratificados y en `INT-001` a `INT-003`. La del playground se
+      borra sin trasladar más que lo que recoja el ADR 2.2.
+- [ ] 6.2 Dejar como está la línea 129 de
       `docs/sdd/2026-12-01-lectura-del-libro-sdd.md`. Es un documento fechado que
       describe cómo estaba el repositorio ese día; corregirlo sería falsearlo.
 
-## 5. Abrir lo que este cambio no arregla
+## 7. Lo que sale de este cambio
 
-- [ ] 5.1 Intención para A-1, el límite de tamaño que mezcla bytes y caracteres.
-- [ ] 5.2 Intención para A-2, las respuestas de error en texto plano.
-- [ ] 5.3 Intención para A-3, la serie a medio traducir que desaparece del
-      índice sin avisar. Depende de la respuesta a la pregunta 1 de `contenido`.
+- [x] 7.1 `INT-006`: la paridad ES/EN la hace cumplir la construcción. Es A-3,
+      que al decidirse la pregunta 4 pasa de anomalía a fallo. Escrita, en ESPERA.
+- [x] 7.2 `INT-007`: las etiquetas se traducen. Escrita, en ESPERA.
+- [ ] 7.3 Confirmar las dos y abrirles su cambio. `INT-006` va por
+      `corregir-fallo` e `INT-007` por `proponer-cambio`.
+- [ ] 7.4 Volver a proponer FR-106 cuando `INT-006` esté hecha: el requisito se
+      quedó fuera porque describía un índice que esconde lo que debería fallar.
+
+A-1 (el límite de tamaño que mezclaba bytes y caracteres) y A-2 (las respuestas
+de error en texto plano) se cayeron con el playground. No necesitan intención.

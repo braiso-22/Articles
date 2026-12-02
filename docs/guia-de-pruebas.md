@@ -15,10 +15,8 @@
 
 ## Dónde va cada cosa
 
-- `:server` → `server/src/test/kotlin/...`, con JUnit y `ktor-server-test-host`.
-- Pruebas de integración contra `kotlin-compiler-server` real: van *gated*, no
-  en la batería por defecto.
 - Front Astro → Vitest, en `app/webApp`.
+- Módulos KMP → Gradle, en el `src/commonTest` de cada módulo.
 - Pruebas que vigilan una regla del inventario → su nombre lleva el
   identificador del requisito (`FR-003`), para poder cruzarlas con
   `dientes.yaml`.
@@ -31,9 +29,13 @@ valor vigilado en una copia de trabajo, se ejecuta y se confirma que falla por
 esa regla y no por un error de compilación. Después se comprueba que ese cambio
 no ha llegado a la rama.
 
-Las candidatas evidentes de este proyecto, que ya tienen prueba:
+Hoy no hay ninguna anotada: `dientes.yaml` está vacío. Las cuatro candidatas que
+tenía eran del `:server` y se fueron con él el 2026-12-02 (`INT-005`).
 
-- Los tests ocultos no aparecen en la respuesta del compilador (`SanitizerTest`).
-- El rate limit por IP rechaza al superar el umbral.
-- El tamaño del body está acotado.
-- El gate de concurrencia no deja pasar más de N ejecuciones simultáneas.
+Las siguientes salen de la ratificación de `contenido`, y tres de ellas nacen
+**sin prueba que las sostenga**, así que lo primero es escribirla:
+
+- FR-101, que el sitio se construya estático y no como servidor.
+- FR-107, que el build rechace una portada que no cumpla su esquema.
+- FR-108, la reserva en español — la prueba que hay hoy dice que la vigila y no
+  la vigila: pide el texto en español y comprueba que sale en español.
