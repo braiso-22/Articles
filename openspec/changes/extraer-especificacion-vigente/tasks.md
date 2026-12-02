@@ -56,14 +56,21 @@ los deltas, como pide la constitución, y leyendo el diff, no estas notas.
 Las tres reglas entraron en la especificación sin nada que las vigile, a
 sabiendas. Hasta que existan estas pruebas no se pueden anotar como dientes.
 
-- [ ] 4.0a FR-101: que el build produzca ficheros estáticos y no un servidor.
-      Hoy lo decide el defecto de Astro, no una decisión escrita.
-- [ ] 4.0b FR-107: que el build falle si una portada no cumple su esquema.
-      Hoy lo sostiene solo el esquema de Zod.
-- [ ] 4.0c FR-108: la reserva en español, de verdad. La prueba que hay pide el
-      texto en español y comprueba que sale en español, que no es lo que dice su
-      nombre. Hace falta además que el tipo permita una clave que exista en `es`
-      y no en `en`, o la reserva es inalcanzable.
+- [x] 4.0a FR-101: `src/lib/static-output.test.ts`. Comprueba que la
+      configuración de Astro no declara salida de servidor ni adaptador, que es
+      lo que la rompería. Muerde: con `output: 'server'` falla.
+- [x] 4.0b FR-107: `src/lib/schemas.test.ts`. Los esquemas se sacaron de
+      `content.config.ts` a `src/lib/schemas.ts` para poder cargarlos fuera de
+      Astro; aquel fichero importa `astro:content`, que solo existe dentro.
+      Muerde: relajando `order` o el bloque `en`, fallan tres.
+- [x] 4.0c FR-108: `src/lib/i18n.test.ts`. La reserva se hizo **alcanzable**:
+      `en` pasa a ser `Partial<Record<UiKey, string>>`, porque con las dos tablas
+      exigiendo las mismas claves el `??` no se ejecutaba nunca. La prueba usa
+      tablas propias, para no depender de que a la interfaz real le falte una
+      traducción. Muerde: quitando la reserva, falla.
+
+Comprobado en las tres que la prueba **falla** al romper la regla, como pide el
+principio 9 y la tarea 5.3. El sitio sigue construyendo: 12 páginas.
 
 ## 5. Incorporar
 

@@ -7,12 +7,12 @@ terminar cada tarea, salvo la última sección, que la regenera un hook.
 
 Cambio activo: `extraer-especificacion-vigente`
 Lo lleva: brais
-Tarea activa: ratificado (tarea 1 cerrada). Siguiente, los ADR y las tres pruebas
-que faltan.
-Último commit con las pruebas en verde: este. 14 pruebas del front en verde,
-`openspec validate --changes --strict` en verde.
-Siguiente paso: confirmar `INT-006` e `INT-007`, que están en ESPERA, y escribir
-los ADR de la tarea 3.
+Tarea activa: ratificado (tarea 1) y escritas las tres pruebas que faltaban
+(tarea 4). Siguiente, los ADR (tarea 3) y la incorporación (tarea 5).
+Último commit con las pruebas en verde: este. 26 pruebas del front en verde y el
+sitio construye 12 páginas.
+Siguiente paso: confirmar `INT-006` e `INT-007`, que siguen en ESPERA, y escribir
+los ADR de la tarea 3, que bloquean el borrado de `docs/superpowers/`.
 
 ## Lo ratificado el 2026-12-02
 
@@ -36,8 +36,9 @@ El acta está en `ratificacion.md` del cambio. En corto:
 
 - **Confirmar `INT-006` e `INT-007`**, las dos en ESPERA. La primera convierte
   la paridad ES/EN en un build que falla; la segunda traduce las etiquetas.
-- **Las tres pruebas que faltan**, tarea 4 del expediente. Sin ellas no hay
-  dientes que anotar: `dientes.yaml` sigue vacío y ya no tiene candidatas.
+- **Anotar los tres dientes.** Las pruebas ya existen y se ha comprobado que
+  muerden, pero `dientes.yaml` sigue vacío: las entradas van en la tarea 5.2, al
+  incorporar, no antes.
 - **Los ADR**, tarea 3. Siguen bloqueando el borrado de `docs/superpowers/`.
 - **Volver a proponer FR-106** cuando `INT-006` esté hecha.
 
@@ -47,13 +48,40 @@ El acta está en `ratificacion.md` del cambio. En corto:
   interactivas. Usa `pnpm` explícitamente.
 - El push a `origin` necesita la cuenta `braiso-22`; la URL del remoto ya la
   lleva y el token está en el llavero. No cambies la cuenta activa de `gh`.
-- **El wrapper de Gradle no valida.** `./gradlew` se baja
-  `gradle-9.6.1-bin.zip` y el SHA256 no coincide con el de
-  `gradle-wrapper.properties`. Sin resolver: no se ha tocado ni se ha saltado la
-  comprobación. Mientras siga así, **nada de Gradle se puede ejecutar ni
-  verificar**, incluidos los módulos KMP.
+- **El wrapper de Gradle no valida, y el checksum malo es el del repo.** El
+  `gradle-9.6.1-bin.zip` que se descarga tiene SHA256 `9c0f7fae…`, que es
+  exactamente el que publica Gradle. El anotado en `gradle-wrapper.properties`,
+  `a17ddd85…`, no corresponde ni al `-bin` ni al `-all` de esa versión. **No hay
+  manipulación: el valor nació mal.** Está así desde el commit inicial `29f2a59`
+  y ese fichero no se ha tocado nunca; funcionaba porque el wrapper solo verifica
+  cuando descarga, y la distribución ya estaba en la caché. **Sin corregir, a
+  petición expresa.** Mientras siga así, nada de Gradle se ejecuta ni se verifica.
 
 ## Entradas
+
+### 2026-12-02 · Las tres pruebas que faltaban
+Escritas las de FR-101, FR-107 y FR-108, y comprobado en las tres que **fallan al
+romper la regla**. Dos obligaron a tocar código, y las dos veces porque la regla
+no era comprobable tal como estaba:
+
+- **FR-108** era inalcanzable. Las dos tablas de `i18n.ts` exigían las mismas
+  claves, así que el `??` de la reserva no se ejecutaba nunca. `en` pasa a ser
+  `Partial<Record<UiKey, string>>`, y `translate` recibe las tablas por parámetro
+  para que la prueba no dependa de que a la interfaz real le falte una traducción
+  — el día que se tradujera, dejaría de probarse.
+- **FR-107** no se podía cargar. Los esquemas vivían en `content.config.ts`, que
+  importa `astro:content` y solo existe dentro de Astro. Salen a
+  `src/lib/schemas.ts`, que aquel fichero importa.
+
+Las pruebas que vigilan una regla ratificada llevan ya el identificador en el
+nombre (`FR-102 · pagesOfSeries`), que es lo que `dientes.yaml` necesita para
+cruzarlas. `seriesIndex` se queda sin etiqueta a propósito: FR-106 no se
+ratificó, y `omite series sin páginas en ese locale` fija justo lo que `INT-006`
+viene a cambiar.
+
+Aclarado también el checksum de Gradle: el que está mal es el del repositorio, no
+lo descargado. Sin corregir, a petición expresa.
+Entorno: Claude Code, Opus 5, sin subagentes.
 
 ### 2026-12-02 · Ratificación del expediente, y la retirada del playground
 La ratificación requisito a requisito hizo lo que tenía que hacer: al cuarto
@@ -96,63 +124,26 @@ orden, el proyecto se queda con el *qué* y pierde el *porqué*.
 
 ## Punto de trabajo
 
-Anotado: 2026-12-02 11:08
+Anotado: 2026-12-02 13:55
 Rama: main
-Último commit: 2783d7e spec: preparar el acta de ratificación del expediente
+Último commit: 518ce90 spec: ratificar el expediente y retirar el playground
 
 Ficheros sin confirmar:
- M .claude/hooks/tras-editar.sh
- M CLAUDE.md
- M README.md
- M build.gradle.kts
-D  content/articles/playground-demo/exercises/sum/Tests.kt
-D  content/articles/playground-demo/exercises/sum/starter.kt
- M dientes.yaml
-D  docker-compose.yml
- M docs/constitucion.md
- M docs/glosario.md
- M docs/guia-de-pruebas.md
- M docs/relevo.md
- M docs/seguridad.md
- M intentions/INT-001.md
- M openspec/changes/extraer-especificacion-vigente/design.md
- M openspec/changes/extraer-especificacion-vigente/proposal.md
-D  openspec/changes/extraer-especificacion-vigente/specs/playground/spec.md
- M openspec/changes/extraer-especificacion-vigente/tasks.md
-D  server/build.gradle.kts
-D  server/src/main/kotlin/com/github/braiso_22/AppConfig.kt
-D  server/src/main/kotlin/com/github/braiso_22/Application.kt
-D  server/src/main/kotlin/com/github/braiso_22/exercises/ExerciseRegistry.kt
-D  server/src/main/kotlin/com/github/braiso_22/playground/CompilerClient.kt
-D  server/src/main/kotlin/com/github/braiso_22/playground/ConcurrencyGate.kt
-D  server/src/main/kotlin/com/github/braiso_22/playground/PlaygroundRoutes.kt
-D  server/src/main/kotlin/com/github/braiso_22/playground/Sanitizer.kt
-D  server/src/main/resources/logback.xml
-D  server/src/test/kotlin/com/github/braiso_22/AppConfigTest.kt
-D  server/src/test/kotlin/com/github/braiso_22/ApplicationTest.kt
-D  server/src/test/kotlin/com/github/braiso_22/CompilerIntegrationTest.kt
-D  server/src/test/kotlin/com/github/braiso_22/exercises/ExerciseRegistryTest.kt
-D  server/src/test/kotlin/com/github/braiso_22/playground/CompilerClientTest.kt
-D  server/src/test/kotlin/com/github/braiso_22/playground/PlaygroundRoutesTest.kt
-D  server/src/test/kotlin/com/github/braiso_22/playground/SanitizerTest.kt
- M settings.gradle.kts
-?? intentions/INT-005.md
 
 Tareas sin marcar:
-openspec/changes/extraer-especificacion-vigente/tasks.md:15:- [ ] 1.3 Decidir FR-101 a FR-108, uno a uno.
-openspec/changes/extraer-especificacion-vigente/tasks.md:16:- [ ] 1.4 Responder las preguntas abiertas que quedan —4, 5 y 6, las de
-openspec/changes/extraer-especificacion-vigente/tasks.md:19:- [ ] 1.5 Anotar en `ratificacion.md` quién ratifica, la fecha y el commit
-openspec/changes/extraer-especificacion-vigente/tasks.md:27:- [ ] 2.2 ADR: por qué se retira el playground. Es una decisión de arquitectura,
-openspec/changes/extraer-especificacion-vigente/tasks.md:33:- [ ] 2.3 Repasar `docs/seguridad.md`, `docs/glosario.md`,
-openspec/changes/extraer-especificacion-vigente/tasks.md:36:- [ ] 2.4 Limpiar lo inerte que queda: las entradas de Ktor en
-openspec/changes/extraer-especificacion-vigente/tasks.md:42:- [ ] 3.1 ADR: por qué Astro puro sin islas de UI, y por qué se reemplazó
-openspec/changes/extraer-especificacion-vigente/tasks.md:44:- [ ] 3.2 ADR: por qué pnpm y no npm. Se decidió durante la ejecución, no antes,
-openspec/changes/extraer-especificacion-vigente/tasks.md:47:- [ ] 3.3 ADR: por qué el contenido vive en `content/articles/` en la raíz del
-openspec/changes/extraer-especificacion-vigente/tasks.md:49:- [ ] 3.4 Comprobar que ninguna decisión de las cuatro specs de
-openspec/changes/extraer-especificacion-vigente/tasks.md:55:- [ ] 4.1 Llevar a `openspec/specs/contenido/` **solo lo ratificado**, con
-openspec/changes/extraer-especificacion-vigente/tasks.md:59:- [ ] 4.2 Anotar en `dientes.yaml` las reglas ratificadas que ya tienen prueba
-openspec/changes/extraer-especificacion-vigente/tasks.md:61:- [ ] 4.3 Comprobar, por cada diente anotado, que su prueba **falla** si se rompe
-openspec/changes/extraer-especificacion-vigente/tasks.md:63:- [ ] 4.4 Pasar `openspec validate --strict`.
-openspec/changes/extraer-especificacion-vigente/tasks.md:67:- [ ] 5.1 Borrar `docs/superpowers/`. Los planes ya se fueron en este cambio; lo
-openspec/changes/extraer-especificacion-vigente/tasks.md:71:- [ ] 5.2 Dejar como está la línea 129 de
-openspec/changes/extraer-especificacion-vigente/tasks.md:77:- [ ] 6.1 Intención para A-3, la serie a medio traducir que desaparece del
+openspec/changes/extraer-especificacion-vigente/tasks.md:26:- [ ] 2.2 ADR: por qué se retira el playground. Es una decisión de arquitectura,
+openspec/changes/extraer-especificacion-vigente/tasks.md:43:- [ ] 3.1 ADR: por qué Astro puro sin islas de UI, y por qué se reemplazó
+openspec/changes/extraer-especificacion-vigente/tasks.md:45:- [ ] 3.2 ADR: por qué pnpm y no npm. Se decidió durante la ejecución, no antes,
+openspec/changes/extraer-especificacion-vigente/tasks.md:48:- [ ] 3.3 ADR: por qué el contenido vive en `content/articles/` en la raíz del
+openspec/changes/extraer-especificacion-vigente/tasks.md:50:- [ ] 3.4 Comprobar que ninguna decisión de las cuatro specs de
+openspec/changes/extraer-especificacion-vigente/tasks.md:59:- [ ] 4.0a FR-101: que el build produzca ficheros estáticos y no un servidor.
+openspec/changes/extraer-especificacion-vigente/tasks.md:61:- [ ] 4.0b FR-107: que el build falle si una portada no cumple su esquema.
+openspec/changes/extraer-especificacion-vigente/tasks.md:63:- [ ] 4.0c FR-108: la reserva en español, de verdad. La prueba que hay pide el
+openspec/changes/extraer-especificacion-vigente/tasks.md:70:- [ ] 5.1 Llevar a `openspec/specs/contenido/` **solo lo ratificado**, con
+openspec/changes/extraer-especificacion-vigente/tasks.md:74:- [ ] 5.2 Anotar en `dientes.yaml` las reglas ratificadas que ya tienen prueba
+openspec/changes/extraer-especificacion-vigente/tasks.md:76:- [ ] 5.3 Comprobar, por cada diente anotado, que su prueba **falla** si se rompe
+openspec/changes/extraer-especificacion-vigente/tasks.md:78:- [ ] 5.4 Pasar `openspec validate --strict`.
+openspec/changes/extraer-especificacion-vigente/tasks.md:82:- [ ] 6.1 Borrar `docs/superpowers/`. Los planes ya se fueron en este cambio; lo
+openspec/changes/extraer-especificacion-vigente/tasks.md:86:- [ ] 6.2 Dejar como está la línea 129 de
+openspec/changes/extraer-especificacion-vigente/tasks.md:95:- [ ] 7.3 Confirmar las dos y abrirles su cambio. `INT-006` va por
+openspec/changes/extraer-especificacion-vigente/tasks.md:97:- [ ] 7.4 Volver a proponer FR-106 cuando `INT-006` esté hecha: el requisito se

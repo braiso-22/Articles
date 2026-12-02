@@ -52,7 +52,7 @@ describe('parsePageId', () => {
   });
 });
 
-describe('pageUrl', () => {
+describe('FR-103 · pageUrl', () => {
   it('ES sin prefijo', () => {
     expect(pageUrl('kotlin-flows/es/01-intro')).toBe('/articles/kotlin-flows/01-intro');
   });
@@ -61,7 +61,7 @@ describe('pageUrl', () => {
   });
 });
 
-describe('pagesOfSeries', () => {
+describe('FR-102 · pagesOfSeries', () => {
   it('filtra por serie y locale y ordena por order', () => {
     const result = pagesOfSeries(pages, 'kotlin-flows', 'es');
     expect(result.map((p) => p.id)).toEqual([
@@ -71,7 +71,7 @@ describe('pagesOfSeries', () => {
   });
 });
 
-describe('prevNext', () => {
+describe('FR-105 · prevNext', () => {
   const sorted = pagesOfSeries(pages, 'kotlin-flows', 'es');
   it('primera página: sin prev', () => {
     const { prev, next } = prevNext(sorted, 'kotlin-flows/es/01-intro');
@@ -97,6 +97,8 @@ describe('seriesIndex', () => {
       pageCount: 2,
     });
   });
+  // Sin etiqueta FR a propósito: FR-106 quedó FUERA de la ratificación, y esta
+  // prueba fija justo el comportamiento que `INT-006` viene a cambiar.
   it('omite series sin páginas en ese locale', () => {
     const cards = seriesIndex(series, pages, 'en');
     expect(cards.map((c) => c.name)).toEqual(['kotlin-flows']);
