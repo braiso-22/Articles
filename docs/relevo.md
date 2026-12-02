@@ -39,11 +39,9 @@ El acta está en `ratificacion.md` del cambio. En corto:
 
 - **Confirmar `INT-006` e `INT-007`**, las dos en ESPERA. La primera convierte
   la paridad ES/EN en un build que falla; la segunda traduce las etiquetas.
-- **La CI no puede pasar todavía.** `scripts/pruebas-desaparecidas.sh` detecta
-  las siete pruebas del `:server` borradas y **no tiene forma de justificar una
-  baja legítima**: solo admite motivo escrito para una prueba *desactivada*, no
-  para una eliminada. Sin resolver, a la espera de decidir si el guardián gana
-  una salida o si se deja fallar.
+- **Empujar.** Son ocho commits sin subir y la CI **no se ha ejecutado nunca**:
+  hasta que corra, que sus pasos pasan es una suposición, no un hecho. Los cinco
+  scripts y las 26 pruebas pasan en local.
 - **Los ADR**, tarea 3. Siguen bloqueando el borrado de `docs/superpowers/`.
 - **Volver a proponer FR-106** cuando `INT-006` esté hecha.
 
@@ -51,6 +49,8 @@ El acta está en `ratificacion.md` del cambio. En corto:
 
 - `npm` está aliasado a `pnpm` en esta máquina, también en shells no
   interactivas. Usa `pnpm` explícitamente.
+- **Borrar un fichero de prueba exige una línea `Bajas-de-prueba: <motivo>`** en
+  el mensaje del commit, o `scripts/pruebas-desaparecidas.sh` para la CI.
 - El push a `origin` necesita la cuenta `braiso-22`; la URL del remoto ya la
   lleva y el token está en el llavero. No cambies la cuenta activa de `gh`.
 - **El wrapper de Gradle no valida, y el checksum malo es el del repo.** El

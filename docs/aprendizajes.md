@@ -6,10 +6,15 @@ regla, un hook, un paso de CI, una skill o una prueba).
 
 ## Ficha del proyecto
 
-Blog y porfolio bilingüe con un playground de Kotlin verificado por tests
-ocultos. Lo que puede servir en otro proyecto: el patrón de inyectar una suite
-de tests en servidor para evaluar código de un tercero sin que esa suite se
-filtre nunca al cliente.
+Blog y porfolio bilingüe, estático, sin backend. Lo que puede servir en otro
+proyecto: el procedimiento de ratificar una especificación extraída de código ya
+escrito, requisito a requisito y contrastando cada etiqueta de origen contra las
+pruebas que de verdad existen.
+
+El playground de Kotlin —inyectar en servidor una suite de tests para evaluar
+código de un tercero sin que se filtre— se retiró el 2026-12-02 (`INT-005`).
+El patrón sigue siendo interesante; lo que lo tumbó no fue el diseño, sino que
+no lo usaba nadie y concentraba todo el riesgo del despliegue.
 
 ## Entradas
 
@@ -26,3 +31,38 @@ proyecto. Queda aquí.
 Retomarlo costó reconstruir de memoria dónde estaba todo. **Destino propuesto:**
 `docs/relevo.md` y los hooks de sesión, ya montados. Falta comprobar si de
 verdad sirve tras el primer parón.
+
+### 2026-12-02 · Una verja que nunca se ha ejecutado no es una verja — aplicado
+La CI de este repo existe desde el montaje y **no ha corrido ni una vez**,
+porque no se ha empujado nada. Al pasarle las comprobaciones a mano, dos de sus
+pasos no podían pasar nunca: uno apuntaba a un módulo retirado y el otro,
+`openspec validate --strict` sin selector, **sale con código 1 siempre** —el
+comando exige `--all`, `--changes` o `--specs`—. Llevaba escrito desde el primer
+día sin validar nada.
+**Qué lo resuelve:** ejecutar los pasos de la CI en local antes de darlos por
+buenos, y empujar pronto aunque el trabajo no esté cerrado. Un paso verde que
+nadie ha visto verde es una suposición.
+**Destino:** corregidos los dos pasos. Queda la costumbre.
+
+### 2026-12-02 · El nombre de una prueba no es la prueba — pendiente
+Al ratificar, tres etiquetas `[hecho]` no se sostuvieron. La peor: una prueba
+llamada `cae a ES si falta la clave en EN` que comprobaba que pedir el texto
+**en español** devuelve español. La etiqueta se había apoyado en el nombre.
+Y la regla que decía vigilar era además **inalcanzable**: las dos tablas de
+traducción exigían las mismas claves, así que la reserva no se ejecutaba nunca.
+Una regla que el código no puede ni cumplir ni incumplir pasa por cumplida.
+**Qué lo resuelve:** contrastar la etiqueta contra el **cuerpo** de la prueba, y
+comprobar por mutación que falla al romper la regla. Es lo que pide el principio
+9, aplicado también a lo que ya estaba escrito.
+**Destino propuesto:** un paso de CI que ejecute mutaciones sobre los dientes,
+en vez de fiarse de que alguien lo comprobó una vez.
+
+### 2026-12-02 · Un guardián sin salida legítima acaba esquivado — aplicado
+`scripts/pruebas-desaparecidas.sh` fallaba ante cualquier fichero de prueba
+borrado, sin forma de justificar una baja legítima. Al retirar el `:server` con
+sus siete pruebas —ratificado y anotado— la CI quedaba en rojo para siempre, y
+la única salida práctica habría sido debilitar o saltarse la verja.
+**Qué lo resuelve:** darle la misma exigencia que ya tenía la desactivación de
+una prueba, motivo escrito: una línea `Bajas-de-prueba: <motivo>` en el commit.
+Sigue siendo caro borrar una prueba; deja de ser imposible.
+**Destino:** aplicado en el script.

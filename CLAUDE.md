@@ -49,6 +49,8 @@ retiró el 2026-12-02; el porqué está en `intentions/INT-005.md`.
 - Ejecuta las pruebas antes de dar un cambio por terminado.
 - Si un commit cambia `app/` sin tocar la especificación, explica
   por qué en una línea `Sin-especificación: <motivo>` del mensaje.
+- Si un commit **borra un fichero de prueba**, explica por qué en una línea
+  `Bajas-de-prueba: <motivo>` del mensaje. Sin ella, la CI lo rechaza.
 - Al terminar cada tarea, actualiza `docs/relevo.md` y haz commit.
 - **Una sesión nueva por tarea.** Arrastrar la conversación anterior multiplica
   el coste sin aportar nada (ver `docs/sdd/`).
