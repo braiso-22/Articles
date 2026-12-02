@@ -74,15 +74,22 @@ principio 9 y la tarea 5.3. El sitio sigue construyendo: 12 páginas.
 
 ## 5. Incorporar
 
-- [ ] 5.1 Llevar a `openspec/specs/contenido/` **solo lo ratificado**, con
-      `incorporar-cambio`, retirando de cada requisito su marca de origen: en la
-      especificación vigente todo es norma, y la trazabilidad se queda en el
-      expediente archivado.
-- [ ] 5.2 Anotar en `dientes.yaml` las reglas ratificadas que ya tienen prueba
-      que las vigila, con el nombre exacto de la prueba.
-- [ ] 5.3 Comprobar, por cada diente anotado, que su prueba **falla** si se rompe
-      la regla. Un diente que no muerde no es un diente.
-- [ ] 5.4 Pasar `openspec validate --strict`.
+- [x] 5.1 Llevados a `openspec/specs/contenido/spec.md` **solo los siete
+      ratificados**, sin su marca de origen: en la especificación vigente todo es
+      norma. FR-106 no entra, y el hueco en la numeración queda explicado en el
+      propio fichero. Comprobado antes que el delta es **idéntico** a la revisión
+      ratificada `453bb16`, como exige la skill `incorporar-cambio`.
+- [x] 5.2 Anotados los **siete dientes** en `dientes.yaml`, con el nombre exacto
+      del caso que vigila cada regla.
+- [x] 5.3 Comprobado por mutación que **los siete muerden**: cada entrada lleva
+      en `rompe_con` la rotura con la que se verificó. FR-106 no se anota, y
+      tampoco por descuido: congelaría el defecto que `INT-006` viene a corregir.
+- [x] 5.4 `openspec validate --all --strict` en verde, y el validador propio
+      `scripts/dientes.sh` también.
+- [ ] 5.5 El expediente **no se archiva todavía**: quedan los ADR (tarea 3) y la
+      retirada de `docs/superpowers/` (tarea 6). Mientras siga abierto, el delta
+      de `contenido` convive con la especificación vigente y `openspec` avisa de
+      que archivar lo rechazaría por duplicado. Es lo esperado.
 
 ## 6. Retirar lo viejo
 

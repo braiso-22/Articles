@@ -31,8 +31,9 @@ jobs:
         run: npm install -g pnpm@11
 
       # --- construir y probar ---------------------------------------------
-      - name: Pruebas del servidor
-        run: ./gradlew --no-daemon :server:test
+      # El paso de pruebas del servidor se retiró el 2026-12-02 con el módulo
+      # `:server` (INT-005). No hay nada de Gradle que probar: los módulos KMP
+      # solo sostienen el saludo de ejemplo.
 
       - name: Dependencias del front
         run: pnpm install --frozen-lockfile
@@ -50,7 +51,7 @@ jobs:
       - name: Validar los cambios de OpenSpec
         run: |
           if [ -n "$(ls -A openspec/changes 2>/dev/null | grep -v '^archive$' || true)" ]; then
-            openspec validate --strict
+            openspec validate --all --strict
           else
             echo "No hay cambios abiertos de OpenSpec que validar."
           fi

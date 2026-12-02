@@ -13,6 +13,28 @@ aplicarse.
 Origen: [INT-004](../../../intentions/INT-004.md) y, para la retirada del
 playground, [INT-005](../../../intentions/INT-005.md).
 
+## Ratificación
+
+**Quien ratifica:** brais
+**Fecha:** 2026-12-02
+**Revisión ratificada:** `453bb16`
+
+Comprobado antes de incorporar que `specs/contenido/spec.md` es **idéntico** a
+esa revisión:
+
+```
+git diff 453bb16 HEAD -- openspec/changes/extraer-especificacion-vigente/specs/contenido/spec.md
+```
+
+no devuelve nada. `INT-001` sí cambió después, corregida durante la propia
+ratificación, así que lo ratificado de ella es la versión corregida; está
+anotado en `ratificacion.md`.
+
+**Resultado:** de `contenido` entran **siete de ocho** —FR-101 a FR-105, FR-107
+y FR-108—. **FR-106 queda fuera.** De `playground` no entra ninguno: la
+capacidad se retiró entera. El motivo de cada decisión, requisito a requisito,
+en [`ratificacion.md`](ratificacion.md).
+
 ## What Changes
 
 Se propone la **primera especificación vigente** de la capacidad `contenido`, que

@@ -7,12 +7,15 @@ terminar cada tarea, salvo la última sección, que la regenera un hook.
 
 Cambio activo: `extraer-especificacion-vigente`
 Lo lleva: brais
-Tarea activa: ratificado (tarea 1) y escritas las tres pruebas que faltaban
-(tarea 4). Siguiente, los ADR (tarea 3) y la incorporación (tarea 5).
+Tarea activa: ratificado (tarea 1), escritas las pruebas (tarea 4) e
+incorporada la especificación (tarea 5). Siguiente, los ADR (tarea 3), que son
+lo único que bloquea cerrar el expediente.
 Último commit con las pruebas en verde: este. 26 pruebas del front en verde y el
 sitio construye 12 páginas.
 Siguiente paso: confirmar `INT-006` e `INT-007`, que siguen en ESPERA, y escribir
 los ADR de la tarea 3, que bloquean el borrado de `docs/superpowers/`.
+**`openspec/specs/` ya no está vacío:** `contenido` tiene siete requisitos
+vigentes y `dientes.yaml` siete entradas.
 
 ## Lo ratificado el 2026-12-02
 
@@ -36,9 +39,11 @@ El acta está en `ratificacion.md` del cambio. En corto:
 
 - **Confirmar `INT-006` e `INT-007`**, las dos en ESPERA. La primera convierte
   la paridad ES/EN en un build que falla; la segunda traduce las etiquetas.
-- **Anotar los tres dientes.** Las pruebas ya existen y se ha comprobado que
-  muerden, pero `dientes.yaml` sigue vacío: las entradas van en la tarea 5.2, al
-  incorporar, no antes.
+- **La CI no puede pasar todavía.** `scripts/pruebas-desaparecidas.sh` detecta
+  las siete pruebas del `:server` borradas y **no tiene forma de justificar una
+  baja legítima**: solo admite motivo escrito para una prueba *desactivada*, no
+  para una eliminada. Sin resolver, a la espera de decidir si el guardián gana
+  una salida o si se deja fallar.
 - **Los ADR**, tarea 3. Siguen bloqueando el borrado de `docs/superpowers/`.
 - **Volver a proponer FR-106** cuando `INT-006` esté hecha.
 

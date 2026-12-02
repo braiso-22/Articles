@@ -12,7 +12,82 @@
 #     valor_esperado: <el valor concreto que vigila>
 #     responsable: <quién responde del requisito>
 
-dientes: []
+# Los siete de `contenido`, ratificados el 2026-12-02 sobre la revisión
+# `453bb16`. De cada uno se ha comprobado que su prueba FALLA al romper la
+# regla; el campo `rompe_con` dice con qué se comprobó.
+dientes:
+  - requisito: FR-101
+    revision_ratificada: 453bb16
+    ratificado_por: brais
+    ratificado_el: 2026-12-02
+    prueba: app/webApp/src/lib/static-output.test.ts
+    caso: "FR-101 · el sitio se puede servir estático"
+    valor_esperado: "salida estática: sin `output: 'server'` y sin adaptador"
+    rompe_con: "añadir `output: 'server'` a astro.config.ts"
+    responsable: brais
+
+  - requisito: FR-102
+    revision_ratificada: 453bb16
+    ratificado_por: brais
+    ratificado_el: 2026-12-02
+    prueba: app/webApp/src/lib/articles.test.ts
+    caso: "FR-102 · pagesOfSeries"
+    valor_esperado: "orden ascendente por el campo `order` de la portada"
+    rompe_con: "invertir el comparador del sort en pagesOfSeries"
+    responsable: brais
+
+  - requisito: FR-103
+    revision_ratificada: 453bb16
+    ratificado_por: brais
+    ratificado_el: 2026-12-02
+    prueba: app/webApp/src/lib/i18n.test.ts
+    caso: "FR-103 · localePath"
+    valor_esperado: "prefijo `/en` en inglés; sin prefijo en español"
+    rompe_con: "quitar el prefijo en localePath, o en pageUrl"
+    nota: >-
+      También lo vigila `FR-103 · pageUrl` en
+      `app/webApp/src/lib/articles.test.ts`, que ya está protegido por FR-102.
+    responsable: brais
+
+  - requisito: FR-104
+    revision_ratificada: 453bb16
+    ratificado_por: brais
+    ratificado_el: 2026-12-02
+    prueba: app/webApp/src/lib/i18n.test.ts
+    caso: "FR-104 · switchLocalePath"
+    valor_esperado: "la misma ruta con el prefijo `/en` puesto o quitado"
+    rompe_con: "dejar de retirar el prefijo al volver a español"
+    responsable: brais
+
+  - requisito: FR-105
+    revision_ratificada: 453bb16
+    ratificado_por: brais
+    ratificado_el: 2026-12-02
+    prueba: app/webApp/src/lib/articles.test.ts
+    caso: "FR-105 · prevNext"
+    valor_esperado: "null en los extremos: sin anterior en la primera, sin siguiente en la última"
+    rompe_con: "dar un `anterior` a la primera página"
+    responsable: brais
+
+  - requisito: FR-107
+    revision_ratificada: 453bb16
+    ratificado_por: brais
+    ratificado_el: 2026-12-02
+    prueba: app/webApp/src/lib/schemas.test.ts
+    caso: "FR-107 · la construcción valida lo que publica"
+    valor_esperado: "`order` entero positivo obligatorio; en una serie, los bloques `es` y `en` completos"
+    rompe_con: "hacer opcional `order` o el bloque `en` del esquema"
+    responsable: brais
+
+  - requisito: FR-108
+    revision_ratificada: 453bb16
+    ratificado_por: brais
+    ratificado_el: 2026-12-02
+    prueba: app/webApp/src/lib/i18n.test.ts
+    caso: "FR-108 · reserva en español"
+    valor_esperado: "el texto en español cuando falta la clave en inglés"
+    rompe_con: "quitar la reserva `?? tables.es[key]` de translate"
+    responsable: brais
 
 # ---------------------------------------------------------------------------
 # Candidatas (NO son dientes todavía: no hay requisito ratificado que las fije)
@@ -24,7 +99,8 @@ dientes: []
 # concurrencia. Se fueron con el módulo al retirarse el playground (`INT-005`).
 # Sus pruebas siguen en el historial de git.
 #
-# Las ocho reglas de `contenido` que se ratifiquen en
-# `openspec/changes/extraer-especificacion-vigente` son las siguientes
-# candidatas, y entran aquí al incorporar el cambio, no antes.
+# FR-106 NO está aquí, y no por descuido: quedó fuera de la ratificación. La
+# prueba `omite series sin páginas en ese locale` fija hoy lo contrario de lo
+# que el principio 2 pide, y es lo que `INT-006` viene a cambiar. Anotarla como
+# diente congelaría el defecto.
 # ---------------------------------------------------------------------------
