@@ -67,7 +67,7 @@ una prueba, motivo escrito: una línea `Bajas-de-prueba: <motivo>` en el commit.
 Sigue siendo caro borrar una prueba; deja de ser imposible.
 **Destino:** aplicado en el script.
 
-### 2026-12-02 · Una regla escrita en español que el verificador no reconoce — aplicado a medias
+### 2026-12-02 · Una regla escrita en español que el verificador no reconoce — aplicado
 `CLAUDE.md` documentaba la línea de escape como `Sin-especificación:`, con tilde.
 `scripts/spec-y-codigo.sh` la busca con `^Sin-especificaci[oó]n:`, y con el
 locale sin definir —ni `LANG` ni `LC_ALL`, que es como corre esta máquina y el
@@ -76,11 +76,20 @@ caracteres casa **uno**. La forma con tilde no ha casado nunca y no podía casar
 Sobrevivió porque esa rama del script no se había ejecutado jamás: hacía falta un
 commit que tocara `app/` sin tocar la especificación, y hasta hoy no hubo
 ninguno.
-**Qué lo resuelve de momento:** `CLAUDE.md` documenta ya la forma sin tilde, con
-el motivo al lado.
-**Destino propuesto, sin hacer:** cambiar el patrón por uno que no dependa de
-bytes, `^Sin-especificaci[^:]*:`, para que la regla se pueda escribir en español
-correcto. Es un guardián y no se toca sin decidirlo.
+**Qué lo resuelve:** el patrón pasa a `^Sin-especificaci(on|ón|Ón):`, con las
+formas como **alternativas literales** en vez de una clase de caracteres. Una
+clase casa un byte; una alternativa casa la secuencia entera, así que el
+acento deja de importar. `Ón` está porque `-i` tampoco pliega mayúsculas
+multibyte sin locale.
+**Comprobado con siete casos**: las cuatro grafías válidas casan, y no casan la
+línea a mitad de frase, la que no lleva dos puntos ni `Sin-especificar:`.
+**Destino:** aplicado en el script, y `CLAUDE.md` vuelve a documentar la forma
+con tilde, que es la correcta en español.
+
+La lección general, más allá del acento: **un patrón que compara texto en
+español no se escribe con clases de caracteres**, porque el locale decide si una
+letra acentuada es un carácter o dos. O se evita el acento, o se ponen las
+formas como alternativas.
 
 ### 2026-12-02 · Comprobar las verjas en local midiendo otro rango — pendiente
 Antes de empujar pasé los cinco scripts en local y los cinco dieron verde,

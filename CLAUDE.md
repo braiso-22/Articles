@@ -53,11 +53,9 @@ KMP siguen ahí; el sitio ya no los necesita.
 - Antes de escribir pruebas, sigue `docs/guia-de-pruebas.md`.
 - Ejecuta las pruebas antes de dar un cambio por terminado.
 - Si un commit cambia `app/` o `core/` sin tocar `openspec/`, `cases/` o `adr/`,
-  explica por qué en una línea `Sin-especificacion: <motivo>` del mensaje.
-  **Sin tilde**: `scripts/spec-y-codigo.sh` busca `[oó]` dentro de una clase de
-  caracteres y, con el locale sin definir —como corre aquí y en la CI—, la `ó`
-  son dos bytes y el patrón no casa. Anotar una intención **no** cuenta como
-  tocar la especificación: una intención es el porqué, no un acuerdo.
+  explica por qué en una línea `Sin-especificación: <motivo>` del mensaje. Vale
+  con tilde y sin ella. Anotar una intención **no** cuenta como tocar la
+  especificación: una intención es el porqué, no un acuerdo.
 - Si un commit **borra un fichero de prueba**, explica por qué en una línea
   `Bajas-de-prueba: <motivo>` del mensaje. Sin ella, la CI lo rechaza.
 - Al terminar cada tarea, actualiza `docs/relevo.md` y haz commit.

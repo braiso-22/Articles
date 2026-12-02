@@ -40,9 +40,6 @@ El acta está en `ratificacion.md` del cambio. En corto:
 
 - **Confirmar `INT-006` e `INT-007`**, las dos en ESPERA. La primera convierte
   la paridad ES/EN en un build que falla; la segunda traduce las etiquetas.
-- **El patrón de `spec-y-codigo.sh`**, que no reconoce la forma acentuada de la
-  regla. Decidido dejar el guardián sin tocar y documentar la forma que
-  funciona; el arreglo de fondo sigue pendiente.
 - **Confirmar `INT-008`** no hace falta —se ejecutó por petición expresa— pero sí
   no olvidar su *por ahora*: `app/sharedLogic` y su tarea de Gradle siguen ahí,
   solo que el sitio ya no los consume.
