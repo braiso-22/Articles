@@ -39,12 +39,14 @@ El acta está en `ratificacion.md` del cambio. En corto:
 
 ## Pendiente
 
-- **Abrirles su cambio a `INT-006` e `INT-007`**, confirmadas el 2026-12-02.
-  `INT-006` va por `corregir-fallo` —la comprobación es **página a página**, no
-  serie a serie, porque FR-104 depende de que los nombres coincidan— e
-  `INT-007` por `proponer-cambio`. Ninguna cuesta nada hoy: las dos series están
-  emparejadas con nombres idénticos y la migración son 2 `series.json` y 8
-  páginas.
+- **`INT-007`**, por `proponer-cambio`: mover `tags` dentro del bloque de
+  idioma. La migración son 2 `series.json` y 8 páginas.
+- **Volver a proponer FR-106** (tarea 7.4). Se quedó fuera de la ratificación
+  porque describía un índice que esconde lo que debería fallar; con `INT-006`
+  resuelta, ya se puede escribir como es debido.
+- **El hook `proteger-pruebas.py` solo cubre las herramientas de edición.** Un
+  `cat >>` desde la shell edita una prueba protegida sin que salte. Detectado el
+  2026-12-02 editándola yo mismo sin querer.
 - **Confirmar `INT-008`** no hace falta —se ejecutó por petición expresa— pero sí
   no olvidar su *por ahora*: `app/sharedLogic` y su tarea de Gradle siguen ahí,
   solo que el sitio ya no los consume.

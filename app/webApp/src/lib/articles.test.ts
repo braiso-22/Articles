@@ -5,6 +5,7 @@ import {
   pagesOfSeries,
   prevNext,
   seriesIndex,
+  missingCounterparts,
   type PageRef,
   type SeriesRef,
 } from './articles';
@@ -97,10 +98,55 @@ describe('seriesIndex', () => {
       pageCount: 2,
     });
   });
-  // Sin etiqueta FR a propósito: FR-106 quedó FUERA de la ratificación, y esta
-  // prueba fija justo el comportamiento que `INT-006` viene a cambiar.
-  it('omite series sin páginas en ese locale', () => {
+  // Sin etiqueta FR a propósito: FR-106 quedó FUERA de la ratificación.
+  //
+  // Hasta el 2026-12-02 esta prueba fijaba el comportamiento como si fuera la
+  // regla: una serie sin páginas en un idioma se esconde. Ya no lo es. Desde
+  // `INT-006`, `assertLocaleParity` rompe la construcción antes de que esa
+  // situación llegue aquí, así que esta rama es una defensa que no debería
+  // alcanzarse nunca — no el comportamiento acordado.
+  it('defensa: si llegara una serie sin páginas en ese locale, no la lista', () => {
     const cards = seriesIndex(series, pages, 'en');
     expect(cards.map((c) => c.name)).toEqual(['kotlin-flows']);
+  });
+});
+
+describe('FR-104 · paridad de páginas entre idiomas', () => {
+  it('con todas las páginas emparejadas, no falta ninguna', () => {
+    const emparejadas: PageRef[] = [
+      page('serie/es/01-uno', 1),
+      page('serie/en/01-uno', 1),
+    ];
+    expect(missingCounterparts(emparejadas)).toEqual([]);
+  });
+
+  it('una página solo en español: falta su homónima en inglés', () => {
+    const soloEs: PageRef[] = [page('serie/es/01-uno', 1)];
+    expect(missingCounterparts(soloEs)).toEqual(['serie/en/01-uno']);
+  });
+
+  it('una página solo en inglés: falta su homónima en español', () => {
+    const soloEn: PageRef[] = [page('serie/en/01-uno', 1)];
+    expect(missingCounterparts(soloEn)).toEqual(['serie/es/01-uno']);
+  });
+
+  it('una serie traducida a medias: falta solo la página sin pareja', () => {
+    const aMedias: PageRef[] = [
+      page('serie/es/01-uno', 1),
+      page('serie/en/01-uno', 1),
+      page('serie/es/02-dos', 2),
+    ];
+    expect(missingCounterparts(aMedias)).toEqual(['serie/en/02-dos']);
+  });
+
+  it('el mismo nombre en otra serie no cuenta como pareja', () => {
+    const otraSerie: PageRef[] = [
+      page('serie-a/es/01-uno', 1),
+      page('serie-b/en/01-uno', 1),
+    ];
+    expect(missingCounterparts(otraSerie)).toEqual([
+      'serie-a/en/01-uno',
+      'serie-b/es/01-uno',
+    ]);
   });
 });

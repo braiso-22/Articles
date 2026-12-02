@@ -110,9 +110,9 @@ principio 9 y la tarea 5.3. El sitio sigue construyendo: 12 páginas.
       confirmarla: la comprobación es **página a página**, no serie a serie,
       porque FR-104 depende de que los nombres de fichero coincidan entre
       idiomas. Con eso queda resuelto el caso de la serie traducida a medias.
-- [ ] 7.5 Abrirles su cambio. `INT-006` va por `corregir-fallo` e `INT-007` por
-      `proponer-cambio`. Ninguna de las dos cuesta nada hoy: las dos series
-      están emparejadas con nombres idénticos, y la migración de etiquetas son
+- [x] 7.5 `INT-006` **resuelta** el 2026-12-02 por `corregir-fallo`:
+      `assertLocaleParity` rompe la construcción nombrando el fichero que falta.
+- [ ] 7.6 `INT-007` sigue pendiente, por `proponer-cambio`. La migración son
       2 `series.json` y 8 páginas.
 - [ ] 7.4 Volver a proponer FR-106 cuando `INT-006` esté hecha: el requisito se
       quedó fuera porque describía un índice que esconde lo que debería fallar.

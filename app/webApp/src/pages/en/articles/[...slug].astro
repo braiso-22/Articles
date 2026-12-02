@@ -1,10 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import ArticlePage from '../../../components/ArticlePage.astro';
-import { parsePageId } from '../../../lib/articles';
+import { assertLocaleParity, parsePageId } from '../../../lib/articles';
 
 export async function getStaticPaths() {
   const pages = await getCollection('articles');
+  // Rompe la construcción si algún artículo no existe en los dos idiomas.
+  // Principio 2 de la constitución y FR-104. Ver `intentions/INT-006.md`.
+  assertLocaleParity(pages);
   return pages
     .filter((p) => parsePageId(p.id).locale === 'en')
     .map((p) => {

@@ -92,3 +92,43 @@ export function seriesIndex(
     .filter((card): card is SeriesCard => card !== null)
     .sort((a, b) => b.date.getTime() - a.date.getTime());
 }
+
+/**
+ * FR-104 — el conmutador de idioma se calcula de la ruta, «por eso el nombre de
+ * fichero debe coincidir en `es/` y en `en/`». Si no coincide, el salto lleva a
+ * una ruta que no existe.
+ *
+ * Devuelve los identificadores de las páginas que **faltan** para que cada
+ * artículo exista en los dos idiomas.
+ */
+export function missingCounterparts(pages: PageRef[]): string[] {
+  const existentes = new Set(pages.map((p) => p.id));
+  const faltan = new Set<string>();
+  for (const p of pages) {
+    const { series, locale, slug } = parsePageId(p.id);
+    const otro: Locale = locale === 'es' ? 'en' : 'es';
+    const pareja = `${series}/${otro}/${slug}`;
+    if (!existentes.has(pareja)) faltan.add(pareja);
+  }
+  return [...faltan].sort();
+}
+
+/**
+ * Rompe la construcción si algún artículo no existe en los dos idiomas.
+ *
+ * Es el principio 2 de la constitución —un artículo en un solo idioma está
+ * incompleto, no publicado a medias— y lo que FR-104 necesita para que el
+ * conmutador no lleve a una ruta inexistente. Hasta el 2026-12-02 el sitio
+ * construía igual y escondía la serie del índice sin avisar (`INT-006`).
+ */
+export function assertLocaleParity(pages: PageRef[]): void {
+  const faltan = missingCounterparts(pages);
+  if (faltan.length === 0) return;
+  throw new Error(
+    `Hay ${faltan.length} página(s) sin su pareja en el otro idioma:\n` +
+      faltan.map((id) => `  falta  content/articles/${id}.md`).join('\n') +
+      '\n\nTodo artículo existe en ES y EN (principio 2 de la constitución), y ' +
+      'el nombre de fichero debe coincidir en es/ y en en/ (FR-104), o el ' +
+      'conmutador de idioma lleva a una ruta que no existe.',
+  );
+}
