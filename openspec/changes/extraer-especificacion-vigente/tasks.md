@@ -104,10 +104,16 @@ principio 9 y la tarea 5.3. El sitio sigue construyendo: 12 páginas.
 ## 7. Lo que sale de este cambio
 
 - [x] 7.1 `INT-006`: la paridad ES/EN la hace cumplir la construcción. Es A-3,
-      que al decidirse la pregunta 4 pasa de anomalía a fallo. Escrita, en ESPERA.
-- [x] 7.2 `INT-007`: las etiquetas se traducen. Escrita, en ESPERA.
-- [ ] 7.3 Confirmar las dos y abrirles su cambio. `INT-006` va por
-      `corregir-fallo` e `INT-007` por `proponer-cambio`.
+      que al decidirse la pregunta 4 pasa de anomalía a fallo.
+- [x] 7.2 `INT-007`: las etiquetas se traducen.
+- [x] 7.3 **Las dos confirmadas el 2026-12-02.** `INT-006` se precisó al
+      confirmarla: la comprobación es **página a página**, no serie a serie,
+      porque FR-104 depende de que los nombres de fichero coincidan entre
+      idiomas. Con eso queda resuelto el caso de la serie traducida a medias.
+- [ ] 7.5 Abrirles su cambio. `INT-006` va por `corregir-fallo` e `INT-007` por
+      `proponer-cambio`. Ninguna de las dos cuesta nada hoy: las dos series
+      están emparejadas con nombres idénticos, y la migración de etiquetas son
+      2 `series.json` y 8 páginas.
 - [ ] 7.4 Volver a proponer FR-106 cuando `INT-006` esté hecha: el requisito se
       quedó fuera porque describía un índice que esconde lo que debería fallar.
 

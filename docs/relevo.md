@@ -13,8 +13,9 @@ lo único que bloquea cerrar el expediente.
 Último commit con las pruebas en verde: `8d203b3`, y **con la CI en verde**: la
 primera ejecución correcta desde que el repositorio existe. Sube el artefacto
 del sitio.
-Siguiente paso: confirmar `INT-006` e `INT-007`, que siguen en ESPERA, y escribir
-los ADR de la tarea 3, que bloquean el borrado de `docs/superpowers/`.
+Siguiente paso: escribir los ADR de la tarea 3, que bloquean el borrado de
+`docs/superpowers/`. `INT-006` e `INT-007` ya están confirmadas y listas para
+abrirles su cambio.
 **`openspec/specs/` ya no está vacío:** `contenido` tiene siete requisitos
 vigentes y `dientes.yaml` siete entradas.
 
@@ -38,8 +39,12 @@ El acta está en `ratificacion.md` del cambio. En corto:
 
 ## Pendiente
 
-- **Confirmar `INT-006` e `INT-007`**, las dos en ESPERA. La primera convierte
-  la paridad ES/EN en un build que falla; la segunda traduce las etiquetas.
+- **Abrirles su cambio a `INT-006` e `INT-007`**, confirmadas el 2026-12-02.
+  `INT-006` va por `corregir-fallo` —la comprobación es **página a página**, no
+  serie a serie, porque FR-104 depende de que los nombres coincidan— e
+  `INT-007` por `proponer-cambio`. Ninguna cuesta nada hoy: las dos series están
+  emparejadas con nombres idénticos y la migración son 2 `series.json` y 8
+  páginas.
 - **Confirmar `INT-008`** no hace falta —se ejecutó por petición expresa— pero sí
   no olvidar su *por ahora*: `app/sharedLogic` y su tarea de Gradle siguen ahí,
   solo que el sitio ya no los consume.
