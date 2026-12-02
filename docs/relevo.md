@@ -44,9 +44,10 @@ El acta está en `ratificacion.md` del cambio. En corto:
 - **Volver a proponer FR-106** (tarea 7.4). Se quedó fuera de la ratificación
   porque describía un índice que esconde lo que debería fallar; con `INT-006`
   resuelta, ya se puede escribir como es debido.
-- **El hook `proteger-pruebas.py` solo cubre las herramientas de edición.** Un
-  `cat >>` desde la shell edita una prueba protegida sin que salte. Detectado el
-  2026-12-02 editándola yo mismo sin querer.
+- **El hook `proteger-pruebas.py` cubre ya también `Bash`**, pero por ese camino
+  la detección es **aproximada**: reconoce redirecciones, `sed -i`, `tee`,
+  `rm`/`mv`/`cp` e intérpretes, y lo que no reconoce pasa. No es una garantía;
+  la garantía es la CI y leer el diff.
 - **Confirmar `INT-008`** no hace falta —se ejecutó por petición expresa— pero sí
   no olvidar su *por ahora*: `app/sharedLogic` y su tarea de Gradle siguen ahí,
   solo que el sitio ya no los consume.

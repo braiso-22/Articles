@@ -103,3 +103,22 @@ que se va a empujar, no `origin/main`, o las dos comprobaciones no son la misma.
 **Destino propuesto:** un script que calcule el rango como lo hace el workflow,
 en vez de dejarlo a quien escriba la variable a mano.
 
+### 2026-12-02 · Un guardián que solo cubre una de las puertas — aplicado, con límite
+`proteger-pruebas.py` pedía confirmación antes de editar una prueba protegida,
+pero su matcher era `Edit|Write`. Un `cat >>` desde la shell edita el mismo
+fichero sin que salte nada. Lo descubrí **haciéndolo yo**, al añadir pruebas a
+`articles.test.ts`, que está en `dientes.yaml`: el guardián no dijo ni mu.
+**Qué lo resuelve:** el matcher pasa a `Edit|Write|Bash` y el hook mira también
+el texto del comando.
+**Lo que NO resuelve, y hay que tenerlo claro:** por el camino de Bash la
+detección es **aproximada y lo seguirá siendo**. Un comando de shell puede
+escribir de mil maneras y el hook solo reconoce las habituales —redirecciones,
+`sed -i`, `tee`, `rm`/`mv`/`cp`, intérpretes—. Lo que no reconoce, pasa. La
+garantía de verdad sigue siendo la CI y leer el diff; esto solo sube el coste
+de saltárselo por descuido.
+**Comprobado con diez casos:** seis que deben preguntar y cuatro que no.
+
+La lección general: **un guardián se escribe contra una puerta concreta, y las
+puertas se multiplican.** Al montarlo, preguntar por dónde más se llega al mismo
+sitio. Aquí la respuesta era «por la shell», y estuvo meses sin cubrir.
+
